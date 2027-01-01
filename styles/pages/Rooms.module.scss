@@ -1,0 +1,252 @@
+// Projects, Skills, Contact and the not-found page. Colours come from .page in DeckPage.
+$ink: #1f0b12;
+
+.room { display: flex; flex-direction: column; header strong a { text-decoration: none; } }
+.pages a[aria-current='page'] { font-weight: 900; text-decoration-thickness: 4px; }
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 3vw, 44px) 56px;
+  h1 { font-size: clamp(30px, 4vw, 60px); }
+}
+.intro { margin-top: 8px; font-size: 18px; }
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding: 10px clamp(16px, 3vw, 44px);
+  color: #fff;
+  background: $ink;
+  h2 { padding: 18px 0 0; font-size: clamp(22px, 2.4vw, 34px); }
+}
+@media (min-width: 700px) { .footer h2 { padding: 18px 0; } }
+
+// ---------- projects: a television and its channel guide ----------
+.cinema {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 2.6vw, 44px);
+  margin-top: 74px;
+}
+.tv {
+  position: sticky;
+  top: 74px;
+  padding: 18px 18px 14px;
+  border-radius: 30px;
+  color: var(--metal-text);
+  background: var(--metal);
+  box-shadow: var(--metal-edge);
+  scroll-margin-top: 70px;
+}
+.antenna {
+  position: absolute;
+  z-index: -1;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  width: 190px;
+  translate: -50%;
+  path { fill: none; stroke: var(--handle); stroke-width: 4; }
+  circle { fill: var(--handle); }
+}
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: calc(100dvh - 200px);
+  width: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0d0709;
+  box-shadow: 0 0 0 5px var(--rim), 0 0 0 7px var(--rim-light);
+  img { object-fit: contain; transition: opacity 0.25s; }
+  &::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 26px rgba(#000, 0.55); }
+  // static between channels
+  &[data-tuning='true'] {
+    img { opacity: 0; }
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.3;
+      background: repeating-radial-gradient(#000 0 0.0001%, #fff 0 0.0002%) 50% 0 / 2500px 2500px, repeating-conic-gradient(#000 0 0.0001%, #fff 0 0.0002%) 60% 60% / 2500px 2500px;
+      background-blend-mode: difference;
+      animation: static 0.3s steps(3) infinite;
+    }
+  }
+}
+@keyframes static { to { background-position: 50% 30px, 60% 40%; } }
+.tvPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px auto;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 18px;
+  p { display: grid; line-height: 1.35; }
+  b { font-size: 18px; }
+  > div { grid-template-columns: 1fr 1fr; }
+  button:disabled { opacity: 0.5; }
+  a { padding: 10px 0; font-weight: 700; text-underline-offset: 4px; }
+}
+.room .guide {
+  padding: 6px clamp(18px, 2vw, 30px);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: 0 16px 30px rgba($ink, 0.28);
+  li { position: relative; padding: 8px 0 12px 30px; }
+  li + li { border-top: 2px solid var(--rule); }
+  // the lamp beside the channel that is on
+  li::before { content: ''; position: absolute; left: 0; top: 23px; width: 14px; height: 14px; border: 2px solid var(--field-rule); border-radius: 50%; }
+  li[data-on='true']::before { border-color: #ff3a20; background: #ff3a20; box-shadow: 0 0 10px #ff3a20; }
+  h2 { font: inherit; }
+  button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 14px;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    background: none;
+    font-size: 19px;
+    font-weight: 900;
+    text-align: left;
+    &:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
+  small { font-size: 14px; font-weight: 400; }
+  a { display: inline-block; padding: 8px 20px 8px 0; font-weight: 700; text-underline-offset: 4px; }
+}
+
+// ---------- skills: shelves of cassette spines ----------
+.shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
+.shelf {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 16px 30px rgba($ink, 0.28);
+}
+.rack {
+  padding: 18px 20px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 12px 12px 0 0;
+  color: #fff;
+  background: linear-gradient(#2b161c, #1a080e);
+  box-shadow: inset 0 0 0 3px #4a2f36;
+  h2 { font-size: 24px; }
+  > div { display: flex; flex-wrap: wrap; gap: 0 5px; padding: 18px 0 3px; }
+  button {
+    flex: 1 0 44px;
+    max-width: 50px;
+    height: 196px;
+    margin-top: 6px;
+    padding: 10px 5px 14px;
+    border: 0;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(90deg, rgba(#fff, 0.35), transparent 14% 84%, rgba(#000, 0.3)), var(--shell);
+    transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+    &:hover { transform: translateY(-6px); }
+    &[aria-pressed='true'] { transform: translateY(-14px); box-shadow: 0 0 0 2px #fff; }
+  }
+  span {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px 0;
+    border-radius: 3px;
+    color: $ink;
+    background: #fbf9f4;
+    font: 25px/1 var(--marker), cursive;
+    writing-mode: vertical-rl;
+    justify-content: flex-start;
+    white-space: nowrap;
+  }
+}
+.notes {
+  min-height: 180px;
+  padding: 24px 20px;
+  color: var(--text);
+  article { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 22px; }
+  h3 { font-size: 22px; font-weight: 900; line-height: 1.3; }
+  p { font-size: 17px; }
+  a { display: inline-block; padding: 8px 0; font-weight: 700; text-underline-offset: 4px; }
+}
+.page .notes [hidden], .notes [hidden] { display: none; }
+.logo {
+  display: grid;
+  place-items: center;
+  height: 132px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--rule);
+  &[data-dark='true'] { background: #181826; }
+  img { width: 100%; height: 100%; object-fit: contain; }
+}
+
+// ---------- contact: a postcard ----------
+.desk { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 72px); }
+.postcard {
+  padding: 18px 18px 0;
+  border-radius: 4px;
+  color: $ink;
+  background: #fbf9f4;
+  box-shadow: 0 20px 36px rgba($ink, 0.4);
+  rotate: -2.5deg;
+  > div { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #0d7f74; }
+  img { object-fit: cover; object-position: 50% 52%; mix-blend-mode: screen; filter: contrast(1.5) brightness(1.5); }
+  p { position: absolute; inset: auto 0 0; padding: 70px 24px 18px; color: #fff; font-size: 22px; font-weight: 700; background: linear-gradient(transparent, rgba(#03211e, 0.92) 55%); }
+  p b { display: block; font: 400 clamp(44px, 6vw, 96px)/1 var(--display), sans-serif; color: #ffd14a; }
+  figcaption { padding: 14px 4px 18px; font: 28px/1.15 var(--marker), cursive; }
+}
+.paper {
+  padding: clamp(20px, 2.4vw, 38px);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: 0 16px 30px rgba($ink, 0.28);
+  h1 { margin-bottom: 16px; font-size: clamp(28px, 2.8vw, 42px); }
+}
+
+// ---------- not found: a tangled tape ----------
+.lost {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  padding-top: 20px;
+  text-align: center;
+  .paper { display: grid; justify-items: center; }
+  h1 { max-width: 18em; font-size: clamp(26px, 3vw, 42px); }
+}
+.tangle {
+  width: min(380px, 84vw);
+  rotate: -4deg;
+  > svg + svg { display: block; width: 100%; margin-top: -4px; overflow: visible; }
+  > svg + svg path { fill: none; stroke: #b07a5e; stroke-width: 5; stroke-linecap: round; }
+}
+.home { text-decoration: none; }
+
+@media (max-width: 1099px) {
+  .cinema, .shelves, .desk { grid-template-columns: minmax(0, 1fr); }
+  .tv { position: relative; top: 0; }
+  .screen { max-height: 62dvh; }
+  .postcard { max-width: 640px; }
+}
+@media (max-width: 640px) {
+  .main { padding-top: 20px; }
+  .tv { padding: 12px; border-radius: 22px; }
+  .screen { aspect-ratio: 4 / 3; border-radius: 16px; }
+  .tvPanel { grid-template-columns: minmax(0, 1fr) auto; > div { grid-column: 1 / -1; grid-row: 2; } }
+  .rack { padding: 16px 14px 0; button { flex-basis: 44px; height: 170px; } span { font-size: 23px; } }
+  .notes article { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .logo { height: 92px; padding: 10px; }
+  .postcard { padding: 12px 12px 0; figcaption { font-size: 24px; } }
+}
