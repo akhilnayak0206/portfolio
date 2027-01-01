@@ -21,6 +21,7 @@ const hz = (note: number) => 440 * Math.pow(2, (note - 69) / 12);
 export class DeckAudio {
   private ctx: AudioContext | null = null;
   private bus: GainNode;
+  private band: GainNode; // the music only, so it can be cut without cutting the buttons
   private volumeNode: GainNode;
   private analyser: AnalyserNode;
   private channels: GainNode[] = [];
@@ -58,10 +59,12 @@ export class DeckAudio {
     this.bus.connect(warmth).connect(glue).connect(this.analyser);
     this.analyser.connect(this.volumeNode).connect(ctx.destination);
 
+    this.band = ctx.createGain();
+    this.band.connect(this.bus);
     this.channels = this.mix.map((on) => {
       const gain = ctx.createGain();
       gain.gain.value = on ? 1 : 0;
-      gain.connect(this.bus);
+      gain.connect(this.band);
       return gain;
     });
 
@@ -124,8 +127,8 @@ export class DeckAudio {
 
     if (this.jamming) {
       // Backing only. The visitor plays the rest of the band.
-      if (s % 8 === 0) this.kick(this.bus, t);
-      if (s % 2 === 0) this.burst(this.bus, t, 0.04, 0.09, 7500);
+      if (s % 8 === 0) this.kick(this.band, t);
+      if (s % 2 === 0) this.burst(this.band, t, 0.04, 0.09, 7500);
       return;
     }
 
@@ -158,6 +161,7 @@ export class DeckAudio {
     const ctx = this.ensure();
     this.step = 0;
     this.nextTime = ctx.currentTime + delay;
+    this.band.gain.setTargetAtTime(1, this.nextTime - 0.03, 0.005);
     this.hiss.gain.setTargetAtTime(0.006, ctx.currentTime, 0.1);
     this.timer = setInterval(this.tick, 25);
     return this.nextTime;
@@ -181,7 +185,11 @@ export class DeckAudio {
   stop() {
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
-    if (this.ctx) this.hiss.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+    if (!this.ctx) return;
+    // Notes already queued or still ringing fade out now, so they never overlap what comes next.
+    this.band.gain.cancelScheduledValues(this.ctx.currentTime);
+    this.band.gain.setTargetAtTime(0, this.ctx.currentTime, 0.02);
+    this.hiss.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
   }
 
   now() {
@@ -211,10 +219,11 @@ export class DeckAudio {
     const t = ctx.currentTime;
     this.burst(this.bus, t, 0.03, 0.35, 2500);
     this.tone(this.bus, 'square', heavy ? 33 : 45, t, heavy ? 0.1 : 0.05, 0.25);
-    if (heavy) {
-      this.burst(this.bus, t + 0.28, 0.04, 0.4, 1200);
-      this.tone(this.bus, 'square', 30, t + 0.28, 0.12, 0.3);
-    }
+  }
+
+  // A light switch click with no note in it, so it doesn't clash with the music.
+  click() {
+    this.burst(this.bus, this.ensure().currentTime, 0.02, 0.2, 3500);
   }
 
   setVolume(volume: number) {

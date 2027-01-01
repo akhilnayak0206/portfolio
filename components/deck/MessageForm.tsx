@@ -8,7 +8,7 @@ import type { Tape, TapeId } from './tapes';
 import useRecorder, { MAX_SECONDS, type RecorderProblem } from './useRecorder';
 
 type Status = 'writing' | 'checking' | 'sending' | 'sent' | 'failed';
-type Props = { email: string; tape: Tape; onClose: () => void; onRecording?: () => void };
+type Props = { email: string; tape: Tape; onClose: () => void };
 
 const PROBLEMS: Record<Exclude<RecorderProblem, ''>, string> = {
   blocked: 'Your microphone is blocked. Allow it in your browser and press Record again, or type your message.',
@@ -38,7 +38,7 @@ const wave = (levels: number[], recording: boolean) => {
   });
 };
 
-export default function MessageForm({ email, tape, onClose, onRecording }: Props) {
+export default function MessageForm({ email, tape, onClose }: Props) {
   const [status, setStatus] = useState<Status>('writing');
   const [fields, setFields] = useState({ name: '', email: '', comment: '' });
   const [typing, setTyping] = useState(false);
@@ -95,7 +95,6 @@ export default function MessageForm({ email, tape, onClose, onRecording }: Props
 
   const pressRecord = () => {
     if (recording) return stop();
-    onRecording?.(); // the music stops, so it isn't on the recording
     record();
   };
 
