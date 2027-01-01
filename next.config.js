@@ -8,8 +8,10 @@ const SITE_URL =
 module.exports = {
   env: { SITE_URL },
   reactStrictMode: true,
-  images:{
-    domains:['upload.wikimedia.org', 'res.cloudinary.com', 'github.com', 'raw.githubusercontent.com']
+  images: {
+    remotePatterns: ['upload.wikimedia.org', 'res.cloudinary.com', 'github.com', 'raw.githubusercontent.com'].map(
+      (hostname) => ({ protocol: 'https', hostname })
+    ),
   },
   i18n: {
     locales: ["en"],
