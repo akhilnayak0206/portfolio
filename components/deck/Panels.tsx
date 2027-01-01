@@ -132,7 +132,7 @@ export function StackPanel({ mix, toggle, go }: { mix: boolean[]; toggle: (i: nu
 export function ProjectsPanel({ projects }: { projects: Project[] }) {
   return (
     <>
-      <h2>{projects.length} things I&apos;ve built</h2>
+      <h2>Things I&apos;ve built</h2>
       <p className={styles.more}><Link href='/projects'>Browse all the project screenshots</Link></p>
       <ul className={styles.projects}>
         {projects.map((p) => (

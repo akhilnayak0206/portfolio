@@ -14,7 +14,7 @@ export default function ProjectsPage({ shows }: { shows: Show[] }) {
     >
       {() => (
         <>
-          <h1><span className={styles.srOnly}>Projects by Akhil Nayak: </span>{shows.length} things I&apos;ve built</h1>
+          <h1><span className={styles.srOnly}>Projects by Akhil Nayak: </span>Things I&apos;ve built</h1>
           <Television shows={shows} />
         </>
       )}
