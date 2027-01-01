@@ -14,22 +14,6 @@
   }
 }
 
-@keyframes moveInRight {
-  0% {
-    opacity: 0;
-    transform: translateX(10rem);
-  }
-
-  80% {
-    transform: translateX(-1rem);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate(0);
-  }
-}
-
 @keyframes moveInButtonUp {
   0% {
     opacity: 0;
@@ -49,11 +33,6 @@
 @-webkit-keyframes fadeIn {
   from {opacity: 0;} 
   to {opacity: 1;}
-}
-
-@keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity:1 ;}
 }
 
 @keyframes marquee{

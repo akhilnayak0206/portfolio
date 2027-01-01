@@ -2,12 +2,10 @@
 
 import axios from 'axios';
 import {
-  SECRET_API_URL,
   CHAT_ID,
   NODE_ENV,
   SECRET_API_CALLED,
 } from '../../config/index';
-import qs from 'qs';
 import skillsJson from '../../utils/skills.json';
 
 // eslint-disable-next-line import/no-anonymous-default-export
@@ -17,9 +15,6 @@ export default async (req, res) => {
     const { browser, location, fullinfofromapi, referer } = req.headers;
 
     headers = { browser, location, fullinfofromapi, referer };
-    let queryToBeAdded = qs.stringify(req.query);
-    // let data = await axios.get(`${SECRET_API_URL}/skills?${queryToBeAdded}`,{headers});
-    // sine heroku has stopped free dynos will have to move towards static data for temporary basis
     let data = {
       data: skillsJson.data || [],
     };

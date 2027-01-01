@@ -166,9 +166,9 @@ export function HirePanel({ links, complete, onRecord }: { links: Links; complet
       </button>
       <ul className={styles.contacts}>
         <li><a href={`mailto:${links.email}`}>Email<span>{links.email}</span></a></li>
-        <li><a href={links.linkedIn} target='_blank' rel='noreferrer'>LinkedIn<span>akhil-nayak</span></a></li>
-        <li><a href={links.github} target='_blank' rel='noreferrer'>GitHub<span>akhilnayak0206</span></a></li>
-        <li><a href={links.stackOverflow} target='_blank' rel='noreferrer'>Stack Overflow<span>akhil-nayak</span></a></li>
+        <li><a href={links.linkedIn} target='_blank' rel='noreferrer'>LinkedIn</a></li>
+        <li><a href={links.github} target='_blank' rel='noreferrer'>GitHub</a></li>
+        <li><a href={links.stackOverflow} target='_blank' rel='noreferrer'>Stack Overflow</a></li>
       </ul>
     </>
   );

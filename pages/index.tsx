@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import type { GetServerSideProps } from 'next';
-import { Dela_Gothic_One, Covered_By_Your_Grace } from 'next/font/google';
 import axios from 'axios';
 import Analytics from '@/components/Analytics';
 import Seo, { SITE_URL } from '@/components/Seo';
 import TapeDeck from '@/components/deck/TapeDeck';
+import { deckFonts } from '@/components/deck/fonts';
 import { CHANNELS } from '@/components/deck/tapes';
 import type { Links, Project, YearGroup } from '@/components/deck/Panels';
 import apiAppendData from 'utils/apiAppendData';
@@ -12,9 +12,6 @@ import { getExperience } from 'utils/experience';
 import achievementJson from 'utils/achievement.json';
 import projectJson from 'utils/projects.json';
 import defaultData from '../defaultData.json';
-
-const display = Dela_Gothic_One({ weight: '400', subsets: ['latin'], variable: '--display' });
-const marker = Covered_By_Your_Grace({ weight: '400', subsets: ['latin'], variable: '--marker' });
 
 type Props = { experience: number; years: YearGroup[]; projects: Project[]; links: Links };
 
@@ -30,7 +27,6 @@ const buildSchema = ({ years, projects, links }: Props, description: string) => 
         '@type': 'Person',
         ...person,
         name: 'Akhil Nayak',
-        alternateName: 'akhilnayak0206',
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/bitmoji-meditate.jpeg`,
         jobTitle: 'AI Full-Stack Engineer',
@@ -81,7 +77,7 @@ export default function HomePage(props: Props) {
   }, []);
 
   return (
-    <div className={`${display.variable} ${marker.variable}`}>
+    <div className={deckFonts}>
       <Analytics />
       <Seo
         title='Akhil Nayak | AI Full-Stack Engineer: MERN, Python, SQL'

@@ -232,7 +232,6 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
           <a href={links.linkedIn} target='_blank' rel='noreferrer'>LinkedIn</a>
           <a href={links.github} target='_blank' rel='noreferrer'>GitHub</a>
           <a href={`mailto:${links.email}`}>Email</a>
-          <Link href='/classic'>Classic site</Link>
           <button onClick={switchTheme}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
         </nav>
       </header>

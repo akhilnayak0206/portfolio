@@ -7,7 +7,6 @@ import Link from 'next/link';
 import defaultData from '../defaultData.json';
 import axios from 'axios';
 import apiAppendData from 'utils/apiAppendData';
-import { SECRET_API_URL } from '../config/index';
 
 export default function NotFoundPage({ headerFooterData }) {
   const [headFootData, setHeadFootData] = useState(headerFooterData);
@@ -78,7 +77,6 @@ export default function NotFoundPage({ headerFooterData }) {
 
 export async function getStaticProps() {
   try {
-    // axios.get(SECRET_API_URL);
 
     return {
       props: { headerFooterData: defaultData.headerFooterData },
@@ -88,7 +86,6 @@ export async function getStaticProps() {
     return {
       props: {
         headerFooterData: defaultData.headerFooterData,
-        skills: defaultData.skills,
       },
     };
   }

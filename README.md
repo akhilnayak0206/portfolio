@@ -11,9 +11,12 @@ npm install
 
 # create .env file at root folder
 # add following values
-NEXT_PUBLIC_GOOGLE_ANALYTICS=your_value_from_google_analytics
-API_URL=your_website_value
-SECRET_API_URL=your_backend_url
+NEXT_PUBLIC_GOOGLE_ANALYTICS=your_google_analytics_id
+NEXT_PUBLIC_GOOGLE_SEO=your_search_console_code
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+NEXT_PUBLIC_IP_INFO_TOKEN=your_ipinfo_token
+SECRET_API_CALLED=your_telegram_send_message_url
+CHAT_ID=your_telegram_chat_id
 
 # run in local
 npm run dev
@@ -24,7 +27,6 @@ npm run dev
 #### Project Details
 Following npm packages were installed in addition to next create app:
 - axios
-- qs
 - react-awesome-slider
 - react-google-recaptcha
 - react-markdown

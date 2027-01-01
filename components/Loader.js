@@ -22,21 +22,3 @@ function Loader(props) {
 }
 
 export default Loader;
-
-  // // loading controller
-  // useEffect(() => {
-  //   // const handleStart = (url) => (url !== router.asPath) && setLoader(true);
-  //   // const handleComplete = (url) => (url === router.asPath) && setLoader(false);
-  //   const handleStart = (url) => {console.log("check")};
-  //   const handleComplete = (url) => {console.log("went")};
-
-  //   router.events.on('routeChangeStart', handleStart)
-  //   router.events.on('routeChangeComplete', handleComplete)
-  //   router.events.on('routeChangeError', handleComplete)
-
-  //   return () => {
-  //       router.events.off('routeChangeStart', handleStart)
-  //       router.events.off('routeChangeComplete', handleComplete)
-  //       router.events.off('routeChangeError', handleComplete)
-  //   }
-  // })

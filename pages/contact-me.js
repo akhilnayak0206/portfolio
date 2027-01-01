@@ -13,7 +13,6 @@ import { ChatMeContext } from '../components/Context';
 import axios from 'axios';
 import defaultData from '../defaultData.json';
 import apiAppendData from 'utils/apiAppendData';
-import { SECRET_API_URL } from '../config/index';
 
 export default function ContactMePage({ headerFooterData, contactPageData }) {
   const [openPopup, setOpenPopup] = useContext(ChatMeContext);
@@ -102,10 +101,6 @@ export default function ContactMePage({ headerFooterData, contactPageData }) {
               <div>
                 <Image
                   src={mapImage.url || mumbaiPic}
-                  // src={mapImage?.formats?.large?.url || mapImage.url}
-                  // src={contactPhoto}
-                  // layout="fill"
-                  // layout="responsive"
                   alt='Mumbai_MAP'
                   width={1000}
                   height={1000}
@@ -270,19 +265,10 @@ export default function ContactMePage({ headerFooterData, contactPageData }) {
 
 export async function getStaticProps() {
   try {
-    // const resHeaderFooter = await axios.get(`/header-footer`);
-    // let headerFooterData = resHeaderFooter.data;
 
-    // const { updated_at, created_at, published_at, id, defaultPageTitle,
-    //   defaultPageDescription, defaultSeoKeyword,
-    //    ...neededHeaderFooterVariables} = headerFooterData;
 
-    // headerFooterData = neededHeaderFooterVariables;
 
-    // const resContactPage = await axios.get(`/contact-page`);
-    // const contactPageData = resContactPage.data;
 
-    // axios.get(SECRET_API_URL);
 
     return {
       props: {

@@ -7,7 +7,6 @@ import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
 import skillsJson from 'utils/skills.json';
 import apiAppendData from 'utils/apiAppendData';
-import { SECRET_API_URL } from '../config/index';
 
 export default function SkillsPage({ headerFooterData, skills }) {
   const [skillItems, setSkillItems] = useState(skills);
@@ -90,8 +89,6 @@ export default function SkillsPage({ headerFooterData, skills }) {
                     src={
                       skill?.image?.formats?.thumbnail?.url || skill?.image?.url
                     }
-                    // src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/1024px-HTML5_logo_and_wordmark.svg.png?20170517184425"
-                    // className={`${styles.skillLogo}`}
                     alt={skill.title}
                     style={{ objectFit: 'contain' }}
                   />
@@ -107,19 +104,10 @@ export default function SkillsPage({ headerFooterData, skills }) {
 
 export async function getStaticProps() {
   try {
-    // const resHeaderFooter = await axios.get(`/header-footer`);
-    // let headerFooterData = resHeaderFooter.data;
 
-    // const { updated_at, created_at, published_at, id, defaultPageTitle,
-    //   defaultPageDescription, defaultSeoKeyword,
-    //    ...neededHeaderFooterVariables} = headerFooterData;
 
-    // headerFooterData = neededHeaderFooterVariables;
 
-    // const resSkills = await axios.get(`/skills?_sort=position`);
-    // const skills = resSkills.data;
 
-    // axios.get(SECRET_API_URL);
 
     return {
       props: {

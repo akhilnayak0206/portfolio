@@ -2,7 +2,6 @@
 
 import axios from 'axios';
 import {
-  SECRET_API_URL,
   CHAT_ID,
   NODE_ENV,
   SECRET_API_CALLED,
@@ -10,15 +9,11 @@ import {
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default async (req, res) => {
-  // res.status(200).json({ name: `Hi, I'm Akhil Nayak` })
   try {
     let headers = {};
     const { browser, location, fullinfofromapi, referer } = req.headers;
 
     headers = { browser, location, fullinfofromapi, referer };
-
-    // let data = await axios.get(`${SECRET_API_URL}/header-footer`,{headers});
-    // sine heroku has stopped free dynos will have to move towards static data for temporary basis
     let data = {
       data: {
         id: 1,

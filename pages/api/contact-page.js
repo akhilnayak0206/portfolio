@@ -2,12 +2,10 @@
 
 import axios from 'axios';
 import {
-  SECRET_API_URL,
   CHAT_ID,
   NODE_ENV,
   SECRET_API_CALLED,
 } from '../../config/index';
-import qs from 'qs';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default async (req, res) => {
@@ -15,9 +13,6 @@ export default async (req, res) => {
     let headers = {};
     const { browser, location, fullinfofromapi, referer } = req.headers;
     headers = { browser, location, fullinfofromapi, referer };
-    let queryToBeAdded = qs.stringify(req.query);
-    // let data = await axios.get(`${SECRET_API_URL}/contact-page?${queryToBeAdded}`,{headers});
-    // sine heroku has stopped free dynos will have to move towards static data for temporary basis
     let data = {
       data: {
         id: 1,

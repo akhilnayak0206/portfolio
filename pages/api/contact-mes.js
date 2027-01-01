@@ -2,12 +2,10 @@
 
 import axios from 'axios';
 import {
-  SECRET_API_URL,
   SECRET_API_CALLED,
   CHAT_ID,
   NODE_ENV,
 } from '../../config/index';
-import qs from 'qs';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default async (req, res) => {
@@ -22,11 +20,6 @@ export default async (req, res) => {
     headers = { browser, location, fullinfofromapi, referer };
 
     let resBody = req.body;
-    // let data = await axios.post(`${SECRET_API_URL}/contact-mes/`, resBody);
-    // sine heroku has stopped free dynos will have to move towards static data for temporary basis
-    // let data = {
-    //     data:
-    // }
 
     // Deliver first, then answer. Vercel can stop the function once it has replied.
     await axios.post(`${SECRET_API_CALLED}`, {

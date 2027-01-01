@@ -2,7 +2,6 @@
 
 import axios from 'axios';
 import {
-  SECRET_API_URL,
   CHAT_ID,
   NODE_ENV,
   SECRET_API_CALLED,

@@ -4,10 +4,6 @@
   max-width: 1440px;
 }
 
-.flex {
-  display: flex;
-}
-
 .flex100{
   display: flex;
   width: 100%;
@@ -16,12 +12,6 @@
 .flexBaseline{
   display: flex;
   align-items: baseline;
-}
-
-.flexCenter{
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .logo{
@@ -36,10 +26,6 @@
   font-weight: 600;
   color: white;
   font-size: 2rem;
-}
-
-.width30{
-  width: 30%;
 }
 
 .width25{

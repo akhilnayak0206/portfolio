@@ -7,7 +7,6 @@ import axios from 'axios';
 import defaultData from '../../defaultData.json';
 import projectJson from 'utils/projects.json';
 import apiAppendData from 'utils/apiAppendData';
-import { SECRET_API_URL } from '../../config/index';
 
 export default function ProjectsPage({ headerFooterData, projects }) {
   const [projectItems, setProjectItems] = useState(projects);
@@ -91,13 +90,10 @@ export default function ProjectsPage({ headerFooterData, projects }) {
               projectItems.map(
                 (data, key) => (
                   // eslint-disable-next-line @next/next/link-passhref
-                  // <Link key={key} href="/project/check">
                   <div className={`${styles.projectCard}`} key={key}>
                     <div className={styles.projectCardImage}>
                       <div className={styles.projectCardImage__div}>
                         <Image
-                          // src="https://res.cloudinary.com/dx0wpoeyu/image/upload/v1580740705/Alzheimer%20App/screenshots/1loginPage.jpg"
-                          // src="https://res.cloudinary.com/dx0wpoeyu/image/upload/v1580730539/Dev%20Forum/web/homePageWeb.png"
                           src={
                             data?.heroImage?.formats?.small?.url ||
                             data.heroImage.url
@@ -132,7 +128,6 @@ export default function ProjectsPage({ headerFooterData, projects }) {
                     </div>
                   </div>
                 )
-                //  </Link>
               )}
           </div>
         </main>
@@ -143,55 +138,15 @@ export default function ProjectsPage({ headerFooterData, projects }) {
 
 export async function getStaticProps() {
   try {
-    // const resHeaderFooter = await axios.get(`/header-footer`);
-    // let headerFooterData = resHeaderFooter.data;
 
-    // const { updated_at, created_at, published_at, id, defaultPageTitle,
-    //   defaultPageDescription, defaultSeoKeyword,
-    //    ...neededHeaderFooterVariables} = headerFooterData;
 
-    // headerFooterData = neededHeaderFooterVariables;
 
-    // const resProjectData = await axios.get(`/projects?_sort=position`);
-    // let projects = resProjectData.data;
 
-    // projects = projects.map((value)=>{
-    //   let { heroImage, title, description,
-    //     codeUrl, websiteUrl,screenshots } = value;
 
-    //   screenshots = screenshots.map((screen)=>{
-    //     let { name,
-    //       formats,
-    //       url
-    //     } = screen;
 
-    //     let temp = formats?.large?.url ? formats.large.url : url;
 
-    //     return {
-    //       name, url,
-    //       formats:{
-    //         large:{
-    //           url: temp
-    //         }
-    //       }
-    //     }
-    //   })
 
-    //   return {
-    //     title, description, codeUrl, websiteUrl, screenshots,
-    //     heroImage:{
-    //       url: heroImage.url,
-    //       name: heroImage.name,
-    //       formats:{
-    //         small:{
-    //           url: heroImage?.formats?.small?.url
-    //         }
-    //       }
-    //     }
-    //   }
-    // })
 
-    // axios.get(SECRET_API_URL);
 
     return {
       props: {

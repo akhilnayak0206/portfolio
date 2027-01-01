@@ -1,13 +1,15 @@
 import React, { useEffect, useContext, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Router, { useRouter } from 'next/router';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import styles from '@/styles/layouts/Layout.module.scss';
-import { LoaderContext, ChatMeContext, ChatMeProvider } from './Context';
+import { LoaderContext, ChatMeContext } from './Context';
 import Loader from './Loader';
-import ChatMePopup from './ChatMePopup';
 import Analytics from './Analytics';
 import Seo, { SITE_URL } from './Seo';
+
+const MessagePopup = dynamic(() => import('./deck/MessagePopup'), { ssr: false });
 
 const PAGE_NAMES = { '/projects': 'Projects', '/skills': 'Skills', '/contact-me': 'Contact' };
 
@@ -52,13 +54,11 @@ function Layout({ title, keywords, description, children, headerFooterData }) {
         keywords={keywords}
         path={router.pathname}
         jsonLd={breadcrumbs(router.pathname)}
-        noindex={router.pathname === '/classic' || router.pathname === '/404'}
+        noindex={router.pathname === '/404'}
       />
       <Header headerFooterData={headerFooterData} />
-        {/* <div id="#roundedCursor" className={`${styles.cursor} ${styles.rounded}`}></div>
-        <div id="#pointedCursor" className={`${styles.cursor} ${styles.pointed}`}></div> */}
         {loader && <Loader />}
-        {openPopup && <ChatMePopup />}
+        {openPopup && <MessagePopup email={headerFooterData.myEmail} onClose={() => setOpenPopup(false)} />}
         {children}
       <Footer headerFooterData={headerFooterData} />
     </div>
@@ -66,26 +66,3 @@ function Layout({ title, keywords, description, children, headerFooterData }) {
 }
 
 export default Layout;
-
-
-// mouse logic
-// const moveCursor = (e)=> {
-//   const mouseY = e.clientY;
-//   const mouseX = e.clientX;
-  
-//   const cursorRounded = document.getElementById('#roundedCursor');
-//   const cursorPointed = document.getElementById('#pointedCursor');
-
-//   cursorRounded.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-//   cursorPointed.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-  
-// }
-
-// useEffect(() => {
-//   window.addEventListener('mousemove', moveCursor);
-
-//   return () => {
-//     window.removeEventListener('mousemove', moveCursor)
-//   }
-// // eslint-disable-next-line react-hooks/exhaustive-deps
-// }, []);

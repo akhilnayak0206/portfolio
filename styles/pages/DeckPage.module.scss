@@ -633,6 +633,8 @@ $red: #e0331c;
   .record:disabled { opacity: 0.7; }
 }
 
+.page.popupHost { position: static; min-height: 0; overflow: visible; isolation: auto; background: none; .scrim { z-index: 1000; } }
+
 // ---------- smaller screens ----------
 @media (max-width: 1099px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
