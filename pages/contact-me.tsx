@@ -2,17 +2,10 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import styles from '@/styles/pages/DeckPage.module.scss';
 import rooms from '@/styles/pages/Rooms.module.scss';
+import Contacts from '@/components/deck/Contacts';
 import Room from '@/components/deck/Room';
 import { links } from '../defaultData.json';
 import map from '../public/mumbai.png';
-
-const PROFILES = [
-  { name: 'LinkedIn', url: links.linkedIn },
-  { name: 'GitHub', url: links.github },
-  { name: 'Stack Overflow', url: links.stackOverflow },
-  { name: 'Twitter', url: links.twitter },
-  { name: 'Instagram', url: links.instagram },
-];
 
 const mumbaiTime = () =>
   new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
@@ -51,10 +44,7 @@ export default function ContactPage() {
               {time && ` It's ${time} here in Mumbai.`}
             </p>
             <button className={styles.record} onClick={record}><i /> Record a message</button>
-            <ul className={styles.contacts}>
-              <li><a href={`mailto:${links.email}`}>Email<span>{links.email}</span></a></li>
-              {PROFILES.map((p) => <li key={p.name}><a href={p.url} target='_blank' rel='noreferrer'>{p.name}</a></li>)}
-            </ul>
+            <Contacts links={links} show={['linkedIn', 'github', 'stackOverflow', 'twitter', 'instagram']} />
           </section>
         </div>
       )}

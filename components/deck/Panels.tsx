@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from '@/styles/pages/DeckPage.module.scss';
+import Contacts from './Contacts';
 import { CHANNELS, TAPES, type TapeId } from './tapes';
 
 export type Award = { title: string; subtitle: string; source?: { name: string; url: string } };
@@ -164,12 +165,7 @@ export function HirePanel({ links, complete, onRecord }: { links: Links; complet
       <button className={styles.record} onClick={onRecord}>
         <i /> Record a message
       </button>
-      <ul className={styles.contacts}>
-        <li><a href={`mailto:${links.email}`}>Email<span>{links.email}</span></a></li>
-        <li><a href={links.linkedIn} target='_blank' rel='noreferrer'>LinkedIn</a></li>
-        <li><a href={links.github} target='_blank' rel='noreferrer'>GitHub</a></li>
-        <li><a href={links.stackOverflow} target='_blank' rel='noreferrer'>Stack Overflow</a></li>
-      </ul>
+      <Contacts links={links} show={['linkedIn', 'github', 'stackOverflow']} />
     </>
   );
 }

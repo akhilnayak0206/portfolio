@@ -314,7 +314,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
         </section>
       </main>
 
-      {openPopup && <MessageForm email={links.email} onClose={() => setOpenPopup(false)} />}
+      {openPopup && <MessageForm email={links.email} tape={tape} onClose={() => setOpenPopup(false)} onRecording={() => { audio.stop(); setPlaying(false); }} />}
     </div>
   );
 }

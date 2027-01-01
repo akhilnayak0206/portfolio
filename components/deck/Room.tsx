@@ -76,7 +76,7 @@ export default function Room({ tape: id, path, title, description, noindex, foot
         </footer>
       )}
 
-      {writing && <MessageForm email={links.email} onClose={() => setWriting(false)} />}
+      {writing && <MessageForm email={links.email} tape={tape} onClose={() => setWriting(false)} />}
     </div>
   );
 }
