@@ -11,6 +11,8 @@ $red: #e0331c;
   --text: #f7f0ea;
   --accent: #ff7f5f;
   --rule: #5c454d;
+  --field: #2b1b21;
+  --field-rule: #8d747d;
   --button: #f7f0ea;
   --button-text: #{$ink};
   --button-hover: #ffffff;
@@ -51,6 +53,8 @@ $red: #e0331c;
   --text: #{$ink};
   --accent: #c8371a;
   --rule: #{$ink};
+  --field: #ffffff;
+  --field-rule: #8a7a7f;
   --button: #{$ink};
   --button-text: #ffffff;
   --button-hover: #4a2230;
@@ -562,6 +566,73 @@ $red: #e0331c;
   kbd { font: inherit; }
 }
 
+// ---------- message form ----------
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(#0e0509, 0.8);
+  animation: fade 0.2s both;
+}
+@keyframes fade { from { opacity: 0; } }
+.message {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  width: min(860px, 100%);
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: 0 0 0 2px var(--rule), 0 30px 60px rgba(0, 0, 0, 0.5);
+  animation: read 0.35s both;
+}
+.messageTape {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: linear-gradient(160deg, #14a899 0 46%, #fcc42c 46% 56%, #ee5430 56% 66%, #0d7f74 66%);
+  .cassette { rotate: -5deg; }
+  .reel { animation: spin 1.6s linear infinite paused; }
+  &[data-recording='true'] .reel { animation-play-state: running; }
+}
+.messageBody {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px;
+  h2 { font-size: 30px; margin-bottom: 12px; }
+  label { margin: 10px 0 5px; font-weight: 700; }
+  input, textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 2px solid var(--field-rule);
+    border-radius: 8px;
+    font: inherit;
+    color: inherit;
+    background: var(--field);
+  }
+  input:focus-visible, textarea:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 0; box-shadow: none; }
+  textarea { display: block; min-height: 104px; resize: vertical; }
+  small { margin-top: 14px; font-size: 13px; }
+  a { text-underline-offset: 3px; }
+  // Hidden as Google allows, because the notice above is shown instead.
+  :global(.grecaptcha-badge) { visibility: hidden; }
+}
+.messageError { margin-top: 14px; padding: 10px 13px; border-radius: 8px; font-weight: 500; color: #fff; background: #b3210f; }
+.messageActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 20px;
+  .record { margin: 0; padding: 13px 24px; font-size: 17px; }
+  .record:disabled { opacity: 0.7; }
+}
+
 // ---------- smaller screens ----------
 @media (max-width: 1099px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
@@ -585,6 +656,10 @@ $red: #e0331c;
   .shelf > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .timeline { &::before { left: 60px; } > li { grid-template-columns: 48px minmax(0, 1fr); gap: 38px; } > li::before { left: 53px; } }
   .channel { gap: 14px; }
+  .scrim { padding: 10px; }
+  .message { grid-template-columns: minmax(0, 1fr); }
+  .messageTape { padding: 14px; .cassette { width: 148px; } }
+  .messageBody { padding: 20px; h2 { font-size: 26px; margin-bottom: 4px; } }
   .strip span { font-size: 13px; white-space: normal; text-align: center; }
   .shelf > p span { display: none; }
 }

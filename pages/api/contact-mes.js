@@ -12,6 +12,9 @@ import qs from 'qs';
 // eslint-disable-next-line import/no-anonymous-default-export
 export default async (req, res) => {
   try {
+    // Without these the message would go nowhere, so never report it as sent.
+    if (!SECRET_API_CALLED || !CHAT_ID) throw new Error('Message delivery is not configured');
+
     let headers = {};
 
     const { browser, location, fullinfofromapi, referer } = req.headers;
@@ -25,8 +28,8 @@ export default async (req, res) => {
     //     data:
     // }
 
-    res.status(200).json({});
-    axios.post(`${SECRET_API_CALLED}`, {
+    // Deliver first, then answer. Vercel can stop the function once it has replied.
+    await axios.post(`${SECRET_API_CALLED}`, {
       chat_id: CHAT_ID,
       text: `
             Portfolio Website \n
@@ -43,9 +46,10 @@ export default async (req, res) => {
             email: ${req.body?.email} \n
             comment: ${req.body?.comment}
             `,
-    });
+    }, { timeout: 8000 });
+    res.status(200).json({});
   } catch (err) {
-    console.log(err);
-    res.status(500).send(err);
+    console.log(err.message);
+    res.status(502).json({ error: 'Message not delivered' });
   }
 };

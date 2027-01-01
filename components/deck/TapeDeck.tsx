@@ -2,9 +2,8 @@ import { type CSSProperties, useCallback, useContext, useEffect, useRef, useStat
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import styles from '@/styles/pages/DeckPage.module.scss';
-import { ChatMeContext, LoaderContext } from '@/components/Context';
+import { ChatMeContext } from '@/components/Context';
 import { track } from '@/components/Analytics';
-import Loader from '@/components/Loader';
 import { DeckAudio } from './audio';
 import Cassette from './Cassette';
 import Counter from './Counter';
@@ -17,7 +16,7 @@ const room = (t: Tape) => ({ '--day': t.room, '--night': t.night }) as CSSProper
 type Props = { experience: number; years: YearGroup[]; projects: Project[]; links: Links };
 
 // Only fetched when someone opens the message form.
-const ChatMePopup = dynamic(() => import('@/components/ChatMePopup'), { ssr: false });
+const MessageForm = dynamic(() => import('./MessageForm'), { ssr: false });
 
 const Speaker = ({ children }: { children?: React.ReactNode }) => (
   <div className={styles.speaker}>
@@ -49,7 +48,6 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
   const [played, setPlayed] = useState<TapeId[]>([]);
   const [dropping, setDropping] = useState(false);
   const [openPopup, setOpenPopup] = useContext(ChatMeContext);
-  const [loader] = useContext(LoaderContext);
   const machine = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLElement>(null);
 
@@ -334,8 +332,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
         </section>
       </main>
 
-      {loader && <Loader />}
-      {openPopup && <ChatMePopup />}
+      {openPopup && <MessageForm email={links.email} onClose={() => setOpenPopup(false)} />}
     </div>
   );
 }
