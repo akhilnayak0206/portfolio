@@ -204,7 +204,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
   ];
 
   return (
-    <div className={styles.page} data-rolling={rolling} data-swapped={swapped} style={{ ...room(previous), '--ink': tape.ink } as CSSProperties}>
+    <div className={styles.page} data-rolling={rolling} data-swapped={swapped} style={{ ...room(previous), '--ink': tape.ink, '--mark': tape.mark, '--mark-text': tape.markText } as CSSProperties}>
       <div key={current} className={styles.flood} style={room(tape)} aria-hidden='true'>
         <Stripes tape={tape} />
       </div>

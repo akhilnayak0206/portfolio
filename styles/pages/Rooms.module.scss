@@ -143,8 +143,8 @@ $ink: #1f0b12;
   h2 { font-size: 24px; }
   > div { display: flex; flex-wrap: wrap; gap: 0 5px; padding: 18px 0 3px; }
   button {
-    flex: 0 1 50px;
-    min-width: 44px;
+    flex: 1 0 44px;
+    max-width: 50px;
     height: 196px;
     margin-top: 6px;
     padding: 10px 5px 14px;

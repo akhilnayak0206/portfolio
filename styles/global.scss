@@ -18,6 +18,8 @@ body {
 a { color: inherit; }
 
 ::selection {
-  background-color: #ffd14a;
-  color: #1f0b12;
+  background-color: var(--mark, #ffd14a);
+  color: var(--mark-text, #1f0b12);
 }
+
+img::selection { background-color: transparent; }

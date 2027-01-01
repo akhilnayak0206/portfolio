@@ -54,7 +54,7 @@ export default function Room({ tape: id, path, title, description, noindex, foot
   };
 
   return (
-    <div className={`${deckFonts} ${styles.page} ${rooms.room}`} data-swapped={false} style={{ '--day': tape.room, '--night': tape.night, '--ink': tape.ink } as CSSProperties}>
+    <div className={`${deckFonts} ${styles.page} ${rooms.room}`} data-swapped={false} style={{ '--day': tape.room, '--night': tape.night, '--ink': tape.ink, '--mark': tape.mark, '--mark-text': tape.markText } as CSSProperties}>
       <Analytics />
       <Seo title={title} description={description} path={path} noindex={noindex} jsonLd={breadcrumbs} />
       <div className={styles.flood} aria-hidden='true'><Stripes tape={tape} /></div>
