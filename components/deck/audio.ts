@@ -135,12 +135,18 @@ export class DeckAudio {
     const [melody, bass, drums, chords] = this.channels;
     const note = MELODY[bar][s];
     if (note) this.tone(melody, 'triangle', note + shift, t, 0.45, 0.2);
-    if (BASS[s]) this.tone(bass, 'sawtooth', CHORDS[bar][0] - 24 + shift, t, 0.28, 0.24);
+    if (BASS[s]) {
+      this.tone(bass, 'sawtooth', CHORDS[bar][0] - 24 + shift, t, 0.28, 0.24);
+      // An octave up as well, because laptop and phone speakers can't play the low note.
+      this.tone(bass, 'sawtooth', CHORDS[bar][0] - 12 + shift, t, 0.26, 0.22);
+    }
     if (KICK[s]) this.kick(drums, t);
     if (s === 4 || s === 12) this.burst(drums, t, 0.16, 0.3, 1600);
     if (s % 2 === 0) this.burst(drums, t, 0.04, s % 4 ? 0.1 : 0.06, 7500);
     if (s === 0 || s === 6)
-      CHORDS[bar].forEach((n) => this.tone(chords, 'sine', n + shift, t, 0.9, 0.09));
+      CHORDS[bar].forEach((n) => this.tone(chords, 'triangle', n + shift, t, 0.9, 0.09));
+    // A bright run up and down the chord, so this layer is easy to hear come and go.
+    if (s % 2 === 0) this.tone(chords, 'triangle', CHORDS[bar][[0, 1, 2, 3, 2, 1, 2, 3][s / 2]] + 24 + shift, t, 0.3, 0.2);
   }
 
   private tick = () => {
