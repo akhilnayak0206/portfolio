@@ -31,7 +31,7 @@
     "discoverProjectSubtitle": "I consider making projects as part of learning as well as a fun activity",
     "viewAllProjectButton": "View All Projects",
     "achievementTitle": "Achievements",
-    "achievementSubtitle": "Awards and Certification lorem change text",
+    "achievementSubtitle": "Awards and certifications so far",
     "section1MotoTitle": "Simplicity is the\nsoul of efficiency.",
     "section1MotoSubtitle": "I design and code beautifully simple things,\nand I love what I do.",
     "yearsOfExpText": "YEARS\nOF EXPERIENCE",
@@ -51,11 +51,17 @@
   "contactPageData": {
     "id": 1,
     "animation": true,
-    "developerType": ["Web", "Software", "Back-End", "Front-End", "Mobile-App"],
+    "developerType": [
+      "Web",
+      "Software",
+      "Back-End",
+      "Front-End",
+      "Mobile-App"
+    ],
     "animationTextP1": "Your Friendly Neighborhood",
     "animationTextP3": "developer",
-    "pageTitle": "Contact Akhil",
-    "pageDescription": "Contact Information of Akhil Nayak. Akhil Nayak is a developer who loves to create website and mobile application.",
+    "pageTitle": "Contact Akhil Nayak | AI Full-Stack Engineer",
+    "pageDescription": "Get in touch with Akhil Nayak, an AI full-stack engineer in Mumbai, by message, email, LinkedIn or GitHub.",
     "seoKeyword": "akhil, nayak, akhilnayak0206, akhil0206, akhil02, akhilnayak02, akhil-nayak, akhilnayak, akhil nayak, portfolio, front-end developer, developer,      frontend, fullstack, backend, software, full-stack developer, JavaScript, html, css, react, nodejs, IT, akhilnayak0206, akhil's portoflio, akhils, contact akhil nayak, contact akhil, contact akhilnayak0206, contact akhil02",
     "mapImage": {
       "id": 1,
@@ -142,7 +148,7 @@
     {
       "id": 3,
       "title": "CareBuddy App",
-      "description": "This project is an app and a device to get realtime update about the patient's condition",
+      "description": "An app and device that give real-time updates on a patient’s condition.",
       "codeUrl": "https://github.com/akhilnayak0206/healthCareMonitoringApp",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -175,7 +181,7 @@
     {
       "id": 2,
       "title": "Dev Forum",
-      "description": "This is a website for developers to share post, find other developers or ask questions from developers.",
+      "description": "A forum where developers share posts, ask questions and find other developers.",
       "codeUrl": "https://github.com/akhilnayak0206/devforum",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -204,7 +210,7 @@
     {
       "id": 6,
       "title": "Rajhans Dashboard",
-      "description": "This is a website where members can see receive donation and see the expenses and get overview in chart",
+      "description": "A dashboard where community members track donations and expenses, with charts for the overview.",
       "codeUrl": "https://github.com/akhilnayak0206/RajhansDashboard",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -236,8 +242,8 @@
       "year": 2022,
       "achievements": [
         {
-          "title": "Outstanding Performance Award - Deloitte",
-          "subtitle": "Received Outstanding Performance Award for development and helping team members in every task such as authoring, debugging and timely fixes.",
+          "title": "Outstanding Performance Award, Deloitte",
+          "subtitle": "For strong development work and for helping teammates with authoring, debugging and timely fixes.",
           "position": 1
         }
       ]
@@ -246,28 +252,28 @@
       "year": 2021,
       "achievements": [
         {
-          "title": "JavaScript - Certificate",
-          "subtitle": "Certificate for understanding weird parts of JavaScript from[Udemy](https://www.udemy.com/certificate/UC-5fc32c80-1b19-46d2-87b9-a9640c3aeb56/)",
+          "title": "JavaScript: Understanding the Weird Parts",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-5fc32c80-1b19-46d2-87b9-a9640c3aeb56/)",
           "position": 1
         },
         {
-          "title": "Performance Testing Course with JMeter and Blazemeter  - Certificate",
-          "subtitle": "Certificate for learning JMeter from[Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
+          "title": "Performance testing with JMeter and BlazeMeter",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
           "position": 2
         },
         {
-          "title": "JIRA with real-world examples - Certificate",
-          "subtitle": "Certificate for learning Jira from[Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
+          "title": "Jira with real-world examples",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
           "position": 3
         },
         {
-          "title": "Git & Github - The practical Guide - Certificate",
-          "subtitle": "Certificate for successfully understanding Git and Github from [Udemy](https://www.udemy.com/certificate/UC-0120d018-3400-4505-8d18-dc5a4eb986e9/)",
+          "title": "Git and GitHub: The Practical Guide",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-0120d018-3400-4505-8d18-dc5a4eb986e9/)",
           "position": 0
         },
         {
-          "title": "Spot Award - Deloitte",
-          "subtitle": "Got Spot Award for ensuring high quality Frontend deliverables.",
+          "title": "Spot Award, Deloitte",
+          "subtitle": "For consistently high-quality front-end deliverables.",
           "position": 5
         }
       ]
@@ -276,33 +282,33 @@
       "year": 2020,
       "achievements": [
         {
-          "title": "ReactJS - Certificate",
-          "subtitle": "Certification for proficiency in ReactJS from [CutShort](https://cutshort.io/certificate/9015)",
+          "title": "React proficiency",
+          "subtitle": "Certified by [CutShort](https://cutshort.io/certificate/9015)",
           "position": 4
         },
         {
-          "title": "HTML/CSS - Certificate",
-          "subtitle": "Certification for proficiency in HTML/CSS from [CutShort](https://cutshort.io/certificate/9010)",
+          "title": "HTML and CSS proficiency",
+          "subtitle": "Certified by [CutShort](https://cutshort.io/certificate/9010)",
           "position": 1
         },
         {
-          "title": "JavaScript - Certificate",
-          "subtitle": "Certification for proficiency in JavaScript from [CutShort](https://cutshort.io/certificate/10566)",
+          "title": "JavaScript proficiency",
+          "subtitle": "Certified by [CutShort](https://cutshort.io/certificate/10566)",
           "position": 2
         },
         {
-          "title": "Problem Solving - Certificate",
-          "subtitle": "Certification for proficiency in Problem Solving from [HackerRank](https://www.hackerrank.com/certificates/c1de4222c7a3)",
+          "title": "Problem solving",
+          "subtitle": "Certified by [HackerRank](https://www.hackerrank.com/certificates/c1de4222c7a3)",
           "position": 3
         },
         {
-          "title": "Project Management Foundation",
-          "subtitle": "Certification for completing Project Management Foundation course from [LinkedIn](https://www.linkedin.com/learning/certificates/20f0a77030f63ce3cc5bc8e2d48c9843acfefb763e5865b1240a2de9052bcfac?trk=share_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BkS2RZRU6TQOKLCBJrUrasQ%3D%3D)",
+          "title": "Project management foundations",
+          "subtitle": "Completed on [LinkedIn Learning](https://www.linkedin.com/learning/certificates/20f0a77030f63ce3cc5bc8e2d48c9843acfefb763e5865b1240a2de9052bcfac?trk=share_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BkS2RZRU6TQOKLCBJrUrasQ%3D%3D)",
           "position": 5
         },
         {
-          "title": "International Research Journal of Engineering and Technology (IRJET)",
-          "subtitle": "Published paper and created app on Monitoring System for Alzheimer Patient in [IRJET](https://www.irjet.net/archives/V7/i5/IRJET-V7I5282.pdf)",
+          "title": "Published paper: monitoring system for Alzheimer’s patients",
+          "subtitle": "Paper and companion app, published in [IRJET](https://www.irjet.net/archives/V7/i5/IRJET-V7I5282.pdf)",
           "position": 4
         }
       ]

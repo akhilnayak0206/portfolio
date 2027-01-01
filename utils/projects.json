@@ -3,7 +3,7 @@
     {
       "id": 2,
       "title": "Dev Forum",
-      "description": "This is a website for developers to share post, find other developers or ask questions from developers.",
+      "description": "A forum where developers share posts, ask questions and find other developers.",
       "codeUrl": "https://github.com/akhilnayak0206/devforum",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -2425,7 +2425,7 @@
     {
       "id": 3,
       "title": "CareBuddy App",
-      "description": "This project is an app and a device to get realtime update about the patient's condition",
+      "description": "An app and device that give real-time updates on a patient’s condition.",
       "codeUrl": "https://github.com/akhilnayak0206/healthCareMonitoringApp",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -4017,7 +4017,7 @@
     {
       "id": 6,
       "title": "Rajhans Community App",
-      "description": "This is a website where members can see receive donation and see the expenses and get overview in chart",
+      "description": "A dashboard where community members track donations and expenses, with charts for the overview.",
       "codeUrl": "https://github.com/akhilnayak0206/RajhansDashboard",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -8184,7 +8184,7 @@
     {
       "id": 2,
       "title": "Dev Forum",
-      "description": "This is a website for developers to share post, find other developers or ask questions from developers.",
+      "description": "A forum where developers share posts, ask questions and find other developers.",
       "codeUrl": "https://github.com/akhilnayak0206/devforum",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -10606,7 +10606,7 @@
     {
       "id": 3,
       "title": "CareBuddy App",
-      "description": "This project is an app and a device to get realtime update about the patient's condition",
+      "description": "An app and device that give real-time updates on a patient’s condition.",
       "codeUrl": "https://github.com/akhilnayak0206/healthCareMonitoringApp",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -12198,7 +12198,7 @@
     {
       "id": 6,
       "title": "Rajhans Community App",
-      "description": "This is a website where members can see receive donation and see the expenses and get overview in chart",
+      "description": "A dashboard where community members track donations and expenses, with charts for the overview.",
       "codeUrl": "https://github.com/akhilnayak0206/RajhansDashboard",
       "websiteUrl": null,
       "showOnHomePage": true,
@@ -16362,8 +16362,8 @@
     },
     {
       "id": 4,
-      "title": "GoT Battle Website",
-      "description": "This is a website to search for battles based on location, then search for for the battle and then see who won or lost and then get full details of that battle.",
+      "title": "Game of Thrones Battles",
+      "description": "Search battles by location, see who won or lost, and open the full details of each one.",
       "codeUrl": "https://github.com/akhilnayak0206/GoT-Battle-Web-App",
       "websiteUrl": null,
       "showOnHomePage": false,
@@ -17275,8 +17275,8 @@
     },
     {
       "id": 5,
-      "title": "To - Do App",
-      "description": "This is an app to make a simple todo list where they can filter and delete.",
+      "title": "To-Do App",
+      "description": "A simple to-do list app with filtering and deletion.",
       "codeUrl": "https://github.com/akhilnayak0206/To-Do-App",
       "websiteUrl": null,
       "showOnHomePage": false,
@@ -18286,8 +18286,8 @@
     },
     {
       "id": 7,
-      "title": "Book-Library",
-      "description": "This is a website where you can find books and details of authors and their books",
+      "title": "Book Library",
+      "description": "Browse books and authors, with the details of every book each author has written.",
       "codeUrl": "https://github.com/akhilnayak0206/book-library-graphql",
       "websiteUrl": null,
       "showOnHomePage": null,
@@ -18883,7 +18883,7 @@
     {
       "id": 8,
       "title": "Donation App",
-      "description": "This is a donation app where the user of the app can make receipt for the donations. All the members will get real time updates and can check the expense and total donation in app.",
+      "description": "Create donation receipts in the app. Every member gets real-time updates on total donations and expenses.",
       "codeUrl": "https://github.com/akhilnayak0206/RajhansApp",
       "websiteUrl": null,
       "showOnHomePage": null,
@@ -20226,7 +20226,7 @@
     {
       "id": 9,
       "title": "Twitter Dashboard",
-      "description": "This is a website where you can use twitter features",
+      "description": "A dashboard for using Twitter’s features from one place.",
       "codeUrl": "https://github.com/akhilnayak0206/twitter-dashboard",
       "websiteUrl": null,
       "showOnHomePage": null,
@@ -20821,8 +20821,8 @@
     },
     {
       "id": 12,
-      "title": "Airbnb-Clone",
-      "description": "This is a website where you can find cost of rooms on the map or search by name",
+      "title": "Airbnb Clone",
+      "description": "Find room prices on a map, or search for a place by name.",
       "codeUrl": "https://github.com/akhilnayak0206/airbnb-clone",
       "websiteUrl": "https://akhilnayak0206.github.io/airbnb-clone/",
       "showOnHomePage": false,
@@ -21002,8 +21002,8 @@
     },
     {
       "id": 15,
-      "title": "Musical Event",
-      "description": "A NextJS Website for getting details on musical events with authentication. the backend CMS was created using strapi.",
+      "title": "Musical Events",
+      "description": "A Next.js site for musical event details, with authentication and a Strapi CMS back end.",
       "codeUrl": "https://github.com/akhilnayak0206/musical-event-frontend",
       "websiteUrl": "https://musical-event-frontend.vercel.app/",
       "showOnHomePage": false,
@@ -22096,8 +22096,8 @@
     },
     {
       "id": 13,
-      "title": "Sketch-on-Image",
-      "description": "This is a website where you can sketch on image",
+      "title": "Sketch on Image",
+      "description": "Sketch directly on top of any image, in the browser.",
       "codeUrl": "https://github.com/akhilnayak0206/sketch-on-image/",
       "websiteUrl": "https://akhilnayak0206.github.io/sketch-on-image/",
       "showOnHomePage": false,
@@ -22360,8 +22360,8 @@
     },
     {
       "id": 10,
-      "title": "URL Shorten Website",
-      "description": "In this website the user enters a URL and receives a shortened URL.",
+      "title": "URL Shortener",
+      "description": "Paste in a long URL and get a short one back.",
       "codeUrl": "https://github.com/akhilnayak0206/url-shortener",
       "websiteUrl": null,
       "showOnHomePage": null,
@@ -22790,8 +22790,8 @@
     },
     {
       "id": 11,
-      "title": "Portfolio",
-      "description": "This is my portfolio.",
+      "title": "First Portfolio",
+      "description": "An earlier version of my portfolio.",
       "codeUrl": "https://github.com/akhilnayak0206/portfolio",
       "websiteUrl": "https://akhilnayak0206.github.io/portfolio/#/",
       "showOnHomePage": false,
@@ -22971,8 +22971,8 @@
     },
     {
       "id": 16,
-      "title": "Exci-Tours",
-      "description": "A simple HTML and SCSS website. With various animated and wonderful design components.",
+      "title": "ExciTours",
+      "description": "An animated travel landing page built with plain HTML and SCSS.",
       "codeUrl": "https://github.com/akhilnayak0206/advance-css-sass-website/tree/master/ExciTours",
       "websiteUrl": null,
       "showOnHomePage": false,
@@ -24729,10 +24729,10 @@
     },
     {
       "id": 17,
-      "title": "Rolwa - Community Website",
-      "description": "This is a website for local community organising Ganesh Festival(Ganesh Utsav).",
+      "title": "Rolwa Community Website",
+      "description": "A website for a local community that organises the Ganesh Utsav festival.",
       "codeUrl": "https://akhilnayak0206.github.io/redirect-private-code/",
-      "websiteUrl": "https://rolwa.vercel.app",
+      "websiteUrl": null,
       "showOnHomePage": false,
       "published_at": "2022-04-14T13:46:00.009Z",
       "created_at": "2022-04-14T13:45:55.355Z",
@@ -24913,7 +24913,6 @@
           "created_at": "2023-10-01T00:00:00.000Z",
           "updated_at": "2023-10-01T00:00:00.000Z"
         },
-
         {
           "id": 11,
           "name": "Screenshot_2023-10-01_at_6.32.31_PM.png",
@@ -25036,7 +25035,7 @@
     {
       "id": 18,
       "title": "Power Tracker",
-      "description": "A power consumption tracking application that helps users monitor and analyze their electricity usage patterns.",
+      "description": "Helps people monitor and analyse their electricity usage patterns.",
       "codeUrl": "https://github.com/akhilnayak0206/power-tracker",
       "websiteUrl": null,
       "showOnHomePage": true,

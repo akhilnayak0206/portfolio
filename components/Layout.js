@@ -1,5 +1,4 @@
 import React, { useEffect, useContext, useState } from 'react';
-import Head from 'next/head';
 import Router, { useRouter } from 'next/router';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -7,7 +6,20 @@ import styles from '@/styles/layouts/Layout.module.scss';
 import { LoaderContext, ChatMeContext, ChatMeProvider } from './Context';
 import Loader from './Loader';
 import ChatMePopup from './ChatMePopup';
-import Script from 'next/script';
+import Analytics from './Analytics';
+import Seo, { SITE_URL } from './Seo';
+
+const PAGE_NAMES = { '/projects': 'Projects', '/skills': 'Skills', '/contact-me': 'Contact' };
+
+const breadcrumbs = (path) =>
+  PAGE_NAMES[path] && {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Akhil Nayak', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: PAGE_NAMES[path], item: `${SITE_URL}${path}` },
+    ],
+  };
 
 function Layout({ title, keywords, description, children, headerFooterData }) {
   const router = useRouter();
@@ -33,25 +45,15 @@ function Layout({ title, keywords, description, children, headerFooterData }) {
 
   return (
     <div>
-      {/* google analytics */}
-      <Script strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`} />
-      {/* eslint-disable-next-line @next/next/inline-script-id */}
-      <Script strategy="lazyOnload">
-        {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}', {
-            page_path: window.location.pathname,
-            });
-        `}
-      </Script>
-      <Head>
-        <title>{title}</title>
-        <meta name='description' content={description} />
-        <meta name='keywords' content={keywords} />
-	      <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GOOGLE_SEO} />
-      </Head>
+      <Analytics />
+      <Seo
+        title={title}
+        description={description}
+        keywords={keywords}
+        path={router.pathname}
+        jsonLd={breadcrumbs(router.pathname)}
+        noindex={router.pathname === '/classic' || router.pathname === '/404'}
+      />
       <Header headerFooterData={headerFooterData} />
         {/* <div id="#roundedCursor" className={`${styles.cursor} ${styles.rounded}`}></div>
         <div id="#pointedCursor" className={`${styles.cursor} ${styles.pointed}`}></div> */}
@@ -62,16 +64,6 @@ function Layout({ title, keywords, description, children, headerFooterData }) {
     </div>
   );
 }
-
-Layout.defaultProps = {
-  title: `Akhil Nayak's Portfolio`,
-  description: "Akhil Nayak's Portfolio. Information on Akhil Nayak. Akhil Nayak is a developer who loves to create website and mobile application",
-  keywords:
-    `akhil, nayak, akhilnayak0206, akhil0206, akhil02, akhilnayak02, 
-    akhil-nayak, akhilnayak, akhil nayak, portfolio, front-end developer, developer,      
-    frontend, fullstack, backend, software, full-stack developer, 
-    JavaScript, html, css, react, nodejs, IT, akhilnayak0206, akhil's portoflio, akhils`,
-};
 
 export default Layout;
 

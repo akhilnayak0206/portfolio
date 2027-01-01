@@ -25,14 +25,14 @@
 }
 
 .logo{
-  font-family: 'Zen Kaku Gothic Antique', sans-serif;
+  font-family: var(--body-font), sans-serif;
   font-weight: 300;
   color: $color-grey-dark-2;
   font-size: 2rem;
 }
 
 .logo span{
-  font-family: 'Zen Kaku Gothic Antique', sans-serif;
+  font-family: var(--body-font), sans-serif;
   font-weight: 600;
   color: white;
   font-size: 2rem;

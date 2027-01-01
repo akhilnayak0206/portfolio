@@ -5,6 +5,7 @@ import Layout from '../components/Layout';
 import defaultData from '../defaultData.json';
 import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
+import skillsJson from 'utils/skills.json';
 import apiAppendData from 'utils/apiAppendData';
 import { SECRET_API_URL } from '../config/index';
 
@@ -67,9 +68,10 @@ export default function SkillsPage({ headerFooterData, skills }) {
   }, []);
 
   return (
-    <Layout title="Akhil Nayak's Skills" headerFooterData={headFootData}>
+    <Layout title="Akhil Nayak's Skills | React, Node.js, Python, SQL and AWS" description="The tools Akhil Nayak works with: JavaScript, React, Next.js, Node.js, Express, MongoDB, SQL, Python, GraphQL, AWS and Docker." headerFooterData={headFootData}>
       <div className={styles.skillsPage}>
         <main>
+          <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>Skills of Akhil Nayak, AI full-stack engineer</h1>
           <div className={`${styles.container} ${styles.mainSkillsDiv}`}>
             {skillItems &&
               skillItems.map((skill, key) => (
@@ -122,7 +124,7 @@ export async function getStaticProps() {
     return {
       props: {
         headerFooterData: defaultData.headerFooterData,
-        skills: defaultData.skills,
+        skills: skillsJson.data,
       },
     };
   } catch (error) {
@@ -130,7 +132,7 @@ export async function getStaticProps() {
     return {
       props: {
         headerFooterData: defaultData.headerFooterData,
-        skills: defaultData.skills,
+        skills: skillsJson.data,
       },
     };
   }

@@ -12,6 +12,7 @@ import defaultData from '../defaultData.json';
 import ReactMarkdown from 'react-markdown';
 import apiAppendData from 'utils/apiAppendData';
 // import { getLocation } from '../utils/apiAppendData';
+import { getExperience } from '../utils/experience';
 import { SECRET_API_URL } from '../config/index';
 
 export default function HomePage({
@@ -448,7 +449,10 @@ export async function getServerSideProps({ req }) {
     return {
       props: {
         headerFooterData: defaultData.headerFooterData,
-        homepageData: defaultData.homepageData,
+        homepageData: {
+          ...defaultData.homepageData,
+          yearsOfExp: getExperience().years,
+        },
         projectData: defaultData.projects,
         achievementsData: defaultData.achievementsData,
         developerTypeData: defaultData.developerTypeData,
@@ -459,7 +463,10 @@ export async function getServerSideProps({ req }) {
     return {
       props: {
         headerFooterData: defaultData.headerFooterData,
-        homepageData: defaultData.homepageData,
+        homepageData: {
+          ...defaultData.homepageData,
+          yearsOfExp: getExperience().years,
+        },
         projectData: defaultData.projects,
         achievementsData: defaultData.achievementsData,
         developerTypeData: defaultData.developerTypeData,

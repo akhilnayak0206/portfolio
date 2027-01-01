@@ -5,6 +5,7 @@ import Layout from '@/components/Layout';
 import ProjectCarousel from '@/components/ProjectCarousel';
 import axios from 'axios';
 import defaultData from '../../defaultData.json';
+import projectJson from 'utils/projects.json';
 import apiAppendData from 'utils/apiAppendData';
 import { SECRET_API_URL } from '../../config/index';
 
@@ -73,9 +74,10 @@ export default function ProjectsPage({ headerFooterData, projects }) {
   };
 
   return (
-    <Layout title="Akhil Nayak's Projects" headerFooterData={headFootData}>
+    <Layout title="Projects by Akhil Nayak | React, Node.js and MERN apps" description="Web and mobile projects built by Akhil Nayak with React, Next.js, React Native, Node.js, GraphQL and MongoDB, with source code and live demos." headerFooterData={headFootData}>
       <div className={styles.projectsPage}>
         <main>
+          <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>Projects by Akhil Nayak</h1>
           {showCarousel && (
             <div className={styles.carouselDiv}>
               <ProjectCarousel
@@ -194,7 +196,7 @@ export async function getStaticProps() {
     return {
       props: {
         headerFooterData: defaultData.headerFooterData,
-        projects: defaultData.projects,
+        projects: projectJson.fullData,
       },
     };
   } catch (error) {
@@ -202,7 +204,7 @@ export async function getStaticProps() {
     return {
       props: {
         headerFooterData: defaultData.headerFooterData,
-        projects: defaultData.projects,
+        projects: projectJson.fullData,
       },
     };
   }

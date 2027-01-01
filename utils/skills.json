@@ -370,6 +370,26 @@
       }
     },
     {
+      "id": 101,
+      "title": "Python",
+      "description": "[Python](https://www.python.org/) is a high-level programming language used for back-end services, automation, data work and AI",
+      "position": 6.2,
+      "image": {
+        "name": "Python",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
+      }
+    },
+    {
+      "id": 102,
+      "title": "SQL",
+      "description": "[SQL](https://en.wikipedia.org/wiki/SQL) is the standard language for storing, querying and managing data in relational databases",
+      "position": 6.4,
+      "image": {
+        "name": "SQL",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Sql_data_base_with_logo.png"
+      }
+    },
+    {
       "id": 5,
       "title": "React-Native",
       "description": "[React Native](https://reactnative.dev/) combines the best parts of native development with React, a best-in-class JavaScript library for building user interfaces.",

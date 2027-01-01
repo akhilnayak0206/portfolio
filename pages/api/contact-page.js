@@ -34,9 +34,9 @@ export default async (req, res) => {
         published_at: '2022-04-12T15:05:59.275Z',
         created_at: '2022-04-12T14:42:26.437Z',
         updated_at: '2022-05-06T11:50:35.089Z',
-        pageTitle: 'Contact Akhil',
+        pageTitle: 'Contact Akhil Nayak | AI Full-Stack Engineer',
         pageDescription:
-          'Contact Information of Akhil Nayak. Akhil Nayak is a developer who loves to create website and mobile application.',
+          'Get in touch with Akhil Nayak, an AI full-stack engineer in Mumbai, by message, email, LinkedIn or GitHub.',
         seoKeyword:
           "akhil, nayak, akhilnayak0206, akhil0206, akhil02, akhilnayak02, akhil-nayak, akhilnayak, akhil nayak, portfolio, front-end developer, developer,      frontend, fullstack, backend, software, full-stack developer, JavaScript, html, css, react, nodejs, IT, akhilnayak0206, akhil's portoflio, akhils, contact akhil nayak, contact akhil, contact akhilnayak0206, contact akhil02",
         mapImage: {

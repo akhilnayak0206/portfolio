@@ -1,16 +1,25 @@
 {
   "data": [
     {
-      "id": 7,
-      "year": 2025,
-      "published_at": "2025-12-31T09:47:06.223Z",
-      "created_at": "2025-12-31T09:47:04.846Z",
-      "updated_at": "2025-12-31T09:47:06.235Z",
+      "id": 10,
+      "year": 2027,
+      "achievements": [
+        {
+          "id": 20270101,
+          "title": "Joined Cerberus as a Full Stack Developer",
+          "subtitle": "Moved from BlackRock to Cerberus.",
+          "position": 8
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "year": 2026,
       "achievements": [
         {
           "id": 20251201,
-          "title": "Promotion at Blackrock",
-          "subtitle": "Got promoted to Engineer-3 at Blackrock for exceptional performance and technical leadership.",
+          "title": "Promoted to Engineer-3 at BlackRock",
+          "subtitle": "Recognised for exceptional performance and technical leadership.",
           "achievement_year": 7,
           "published_at": "2025-12-31T09:55:56.551Z",
           "created_at": "2025-12-31T09:55:49.924Z",
@@ -27,13 +36,9 @@
       "updated_at": "2024-12-31T09:47:06.235Z",
       "achievements": [
         {
-          "id": 20241201,
-          "title": "Promotion at Deloitte",
-          "subtitle": "Got promoted to Consultant at Deloitte for outstanding client delivery and technical expertise.",
-          "achievement_year": 6,
-          "published_at": "2024-12-31T09:55:56.551Z",
-          "created_at": "2024-12-31T09:55:49.924Z",
-          "updated_at": "2024-12-31T09:55:56.564Z",
+          "id": 20240101,
+          "title": "Joined BlackRock",
+          "subtitle": "Moved from Deloitte to BlackRock.",
           "position": 8
         }
       ]
@@ -46,9 +51,19 @@
       "updated_at": "2023-04-16T09:47:06.235Z",
       "achievements": [
         {
+          "id": 20241201,
+          "title": "Promoted to Consultant at Deloitte",
+          "subtitle": "Recognised for outstanding client delivery and technical expertise.",
+          "achievement_year": 6,
+          "published_at": "2024-12-31T09:55:56.551Z",
+          "created_at": "2024-12-31T09:55:49.924Z",
+          "updated_at": "2024-12-31T09:55:56.564Z",
+          "position": 8
+        },
+        {
           "id": 20231001,
           "title": "Applause Award",
-          "subtitle": "Applause Award for working on a Q&A full stack project for seamless fusion of innovation and user-centric design.",
+          "subtitle": "For a full-stack Q&A project that paired new ideas with user-centric design.",
           "achievement_year": 6,
           "published_at": "2023-09-10T09:55:56.551Z",
           "created_at": "2023-09-10T09:55:49.924Z",
@@ -57,8 +72,8 @@
         },
         {
           "id": 20231002,
-          "title": "Course Completion Certificate",
-          "subtitle": "Certificate for completing AWS Solution Architect Associate from [Udemy](https://www.udemy.com/certificate/UC-ec9e72cc-286a-4ac6-b4d0-ea0b1289db10/)",
+          "title": "AWS Solutions Architect Associate course",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-ec9e72cc-286a-4ac6-b4d0-ea0b1289db10/)",
           "achievement_year": 6,
           "published_at": "2023-09-10T09:55:56.551Z",
           "created_at": "2023-09-10T09:55:49.924Z",
@@ -76,8 +91,8 @@
       "achievements": [
         {
           "id": 12,
-          "title": "Outstanding Performance Award - Deloitte",
-          "subtitle": "Received Outstanding Performance Award for development and helping team members in every task such as authoring, debugging and timely fixes.",
+          "title": "Outstanding Performance Award, Deloitte",
+          "subtitle": "For strong development work and for helping teammates with authoring, debugging and timely fixes.",
           "achievement_year": 5,
           "published_at": "2022-04-16T10:23:04.645Z",
           "created_at": "2022-04-16T10:22:58.479Z",
@@ -86,8 +101,8 @@
         },
         {
           "id": 15,
-          "title": "Web Automation Testing Using Nightwatch.js",
-          "subtitle": "Certificate for learning Nightwatch.js from [Udemy](https://www.udemy.com/certificate/UC-e4dedf84-7b1c-417a-97f9-3428b5153663/?utm_campaign=email&utm_source=sendgrid.com&utm_medium=email)",
+          "title": "Web automation testing with Nightwatch.js",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-e4dedf84-7b1c-417a-97f9-3428b5153663/?utm_campaign=email&utm_source=sendgrid.com&utm_medium=email)",
           "achievement_year": 5,
           "published_at": "2022-05-15T07:25:22.104Z",
           "created_at": "2022-05-15T07:25:20.289Z",
@@ -97,7 +112,7 @@
         {
           "id": 16,
           "title": "Spot Award",
-          "subtitle": "Spot Award for dedication and willingness to go the extra mile in project.",
+          "subtitle": "For dedication and a willingness to go the extra mile on a project.",
           "achievement_year": 5,
           "published_at": "2022-09-10T09:50:48.648Z",
           "created_at": "2022-09-10T09:50:17.765Z",
@@ -107,7 +122,7 @@
         {
           "id": 17,
           "title": "Applause Award",
-          "subtitle": "Applause Award for working on a full stack project for creating more than 20 endpoints with keeping quality and scale in mind and also making sure of best practices of development which helped the product.",
+          "subtitle": "For building more than 20 endpoints on a full-stack product, with quality, scale and best practices in mind.",
           "achievement_year": 5,
           "published_at": "2022-09-10T09:55:56.551Z",
           "created_at": "2022-09-10T09:55:49.924Z",
@@ -125,8 +140,8 @@
       "achievements": [
         {
           "id": 7,
-          "title": "JavaScript - Certificate",
-          "subtitle": "Certificate for understanding weird parts of JavaScript from [Udemy](https://www.udemy.com/certificate/UC-5fc32c80-1b19-46d2-87b9-a9640c3aeb56/)",
+          "title": "JavaScript: Understanding the Weird Parts",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-5fc32c80-1b19-46d2-87b9-a9640c3aeb56/)",
           "achievement_year": 4,
           "published_at": "2022-04-16T10:10:19.070Z",
           "created_at": "2022-04-16T10:10:17.254Z",
@@ -135,8 +150,8 @@
         },
         {
           "id": 8,
-          "title": "Performance Testing Course with JMeter and Blazemeter  - Certificate",
-          "subtitle": "Certificate for learning JMeter from [Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
+          "title": "Performance testing with JMeter and BlazeMeter",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
           "achievement_year": 4,
           "published_at": "2022-04-16T10:13:07.785Z",
           "created_at": "2022-04-16T10:11:07.825Z",
@@ -145,8 +160,8 @@
         },
         {
           "id": 9,
-          "title": "JIRA with real-world examples - Certificate",
-          "subtitle": "Certificate for learning Jira from [Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
+          "title": "Jira with real-world examples",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-84de4cbe-9a45-4ad1-9591-e38fa541e4ae/)",
           "achievement_year": 4,
           "published_at": "2022-04-16T10:12:57.982Z",
           "created_at": "2022-04-16T10:12:56.249Z",
@@ -155,8 +170,8 @@
         },
         {
           "id": 10,
-          "title": "Git & Github - The practical Guide - Certificate",
-          "subtitle": "Certificate for successfully understanding Git and Github from [Udemy](https://www.udemy.com/certificate/UC-0120d018-3400-4505-8d18-dc5a4eb986e9/)",
+          "title": "Git and GitHub: The Practical Guide",
+          "subtitle": "Completed on [Udemy](https://www.udemy.com/certificate/UC-0120d018-3400-4505-8d18-dc5a4eb986e9/)",
           "achievement_year": 4,
           "published_at": "2022-04-16T10:16:23.403Z",
           "created_at": "2022-04-16T10:15:50.039Z",
@@ -165,8 +180,8 @@
         },
         {
           "id": 11,
-          "title": "Spot Award - Deloitte",
-          "subtitle": "Got Spot Award for ensuring high quality Frontend deliverables.",
+          "title": "Spot Award, Deloitte",
+          "subtitle": "For consistently high-quality front-end deliverables.",
           "achievement_year": 4,
           "published_at": "2022-04-16T10:19:13.771Z",
           "created_at": "2022-04-16T10:19:12.317Z",
@@ -184,8 +199,8 @@
       "achievements": [
         {
           "id": 1,
-          "title": "ReactJS - Certificate",
-          "subtitle": "Certification for proficiency in ReactJS from [CutShort](https://cutshort.io/certificate/9015)",
+          "title": "React proficiency",
+          "subtitle": "Certified by [CutShort](https://cutshort.io/certificate/9015)",
           "achievement_year": 3,
           "published_at": "2022-04-16T09:52:28.768Z",
           "created_at": "2022-04-16T09:52:06.855Z",
@@ -194,8 +209,8 @@
         },
         {
           "id": 2,
-          "title": "HTML/CSS - Certificate",
-          "subtitle": "Certification for proficiency in HTML/CSS from [CutShort](https://cutshort.io/certificate/9010)",
+          "title": "HTML and CSS proficiency",
+          "subtitle": "Certified by [CutShort](https://cutshort.io/certificate/9010)",
           "achievement_year": 3,
           "published_at": "2022-04-16T09:55:12.552Z",
           "created_at": "2022-04-16T09:54:17.073Z",
@@ -204,8 +219,8 @@
         },
         {
           "id": 3,
-          "title": "JavaScript - Certificate",
-          "subtitle": "Certification for proficiency in JavaScript from [CutShort](https://cutshort.io/certificate/10566)",
+          "title": "JavaScript proficiency",
+          "subtitle": "Certified by [CutShort](https://cutshort.io/certificate/10566)",
           "achievement_year": 3,
           "published_at": "2022-04-16T09:56:09.039Z",
           "created_at": "2022-04-16T09:56:04.218Z",
@@ -214,8 +229,8 @@
         },
         {
           "id": 4,
-          "title": "Problem Solving - Certificate",
-          "subtitle": "Certification for proficiency in Problem Solving from [HackerRank](https://www.hackerrank.com/certificates/c1de4222c7a3)",
+          "title": "Problem solving",
+          "subtitle": "Certified by [HackerRank](https://www.hackerrank.com/certificates/c1de4222c7a3)",
           "achievement_year": 3,
           "published_at": "2022-04-16T09:57:46.670Z",
           "created_at": "2022-04-16T09:57:38.883Z",
@@ -224,8 +239,8 @@
         },
         {
           "id": 5,
-          "title": "Project Management Foundation",
-          "subtitle": "Certification for completing Project Management Foundation course from [LinkedIn](https://www.linkedin.com/learning/certificates/20f0a77030f63ce3cc5bc8e2d48c9843acfefb763e5865b1240a2de9052bcfac?trk=share_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BkS2RZRU6TQOKLCBJrUrasQ%3D%3D)",
+          "title": "Project management foundations",
+          "subtitle": "Completed on [LinkedIn Learning](https://www.linkedin.com/learning/certificates/20f0a77030f63ce3cc5bc8e2d48c9843acfefb763e5865b1240a2de9052bcfac?trk=share_certificate&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BkS2RZRU6TQOKLCBJrUrasQ%3D%3D)",
           "achievement_year": 3,
           "published_at": "2022-04-16T10:04:31.295Z",
           "created_at": "2022-04-16T10:04:29.865Z",
@@ -234,8 +249,8 @@
         },
         {
           "id": 6,
-          "title": "International Research Journal of Engineering and Technology (IRJET)",
-          "subtitle": "Published paper and created app on Monitoring System for Alzheimer Patient in [IRJET](https://www.irjet.net/archives/V7/i5/IRJET-V7I5282.pdf)",
+          "title": "Published paper: monitoring system for Alzheimer’s patients",
+          "subtitle": "Paper and companion app, published in [IRJET](https://www.irjet.net/archives/V7/i5/IRJET-V7I5282.pdf)",
           "achievement_year": 3,
           "published_at": "2022-04-16T10:13:12.762Z",
           "created_at": "2022-04-16T10:08:37.990Z",
@@ -261,8 +276,8 @@
       "achievements": [
         {
           "id": 13,
-          "title": "Responsive Web Design - Certificate",
-          "subtitle": "Certification for completing Responsive Web Design course on [FreeCodeCamp](https://www.freecodecamp.org/certification/akhilnayak0206/responsive-web-design)",
+          "title": "Responsive Web Design",
+          "subtitle": "Certified by [freeCodeCamp](https://www.freecodecamp.org/certification/akhilnayak0206/responsive-web-design)",
           "achievement_year": 1,
           "published_at": "2022-04-18T13:26:06.802Z",
           "created_at": "2022-04-18T13:26:04.621Z",
@@ -271,8 +286,8 @@
         },
         {
           "id": 14,
-          "title": "JavaScript - Certificate",
-          "subtitle": "Certificate for completing JavaScript Algorithms and Data Structures course on [FreeCodeCamp](https://www.freecodecamp.org/certification/akhilnayak0206/javascript-algorithms-and-data-structures)",
+          "title": "JavaScript Algorithms and Data Structures",
+          "subtitle": "Certified by [freeCodeCamp](https://www.freecodecamp.org/certification/akhilnayak0206/javascript-algorithms-and-data-structures)",
           "achievement_year": 1,
           "published_at": "2022-04-18T13:27:16.477Z",
           "created_at": "2022-04-18T13:27:13.854Z",
