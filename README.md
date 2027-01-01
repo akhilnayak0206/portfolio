@@ -27,9 +27,7 @@ npm run dev
 #### Project Details
 Following npm packages were installed in addition to next create app:
 - axios
-- react-awesome-slider
 - react-google-recaptcha
-- react-markdown
 - sass
 
 #### Special Thanks:

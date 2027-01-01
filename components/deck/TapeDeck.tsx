@@ -1,14 +1,14 @@
-import { type CSSProperties, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import styles from '@/styles/pages/DeckPage.module.scss';
-import { ChatMeContext } from '@/components/Context';
 import { track } from '@/components/Analytics';
 import { DeckAudio } from './audio';
 import Cassette from './Cassette';
 import Counter from './Counter';
 import JamGame from './JamGame';
 import { CareerPanel, HelloPanel, HirePanel, ProjectsPanel, StackPanel, type Links, type Project, type YearGroup } from './Panels';
+import Stripes from './Stripes';
+import useTheme from './useTheme';
 import { TAPES, type Tape, type TapeId } from './tapes';
 
 const room = (t: Tape) => ({ '--day': t.room, '--night': t.night }) as CSSProperties;
@@ -39,7 +39,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
   const [audio] = useState(() => new DeckAudio());
   const [current, setCurrent] = useState<TapeId>('hello');
   const [previous, setPrevious] = useState(TAPES[0]);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const { switchTheme, themeLabel } = useTheme();
   const [swapped, setSwapped] = useState(false); // no entrance animations until a tape is changed
   const [playing, setPlaying] = useState(false);
   const [jamming, setJamming] = useState(false);
@@ -47,7 +47,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
   const [mix, setMix] = useState([true, true, true, true]);
   const [played, setPlayed] = useState<TapeId[]>([]);
   const [dropping, setDropping] = useState(false);
-  const [openPopup, setOpenPopup] = useContext(ChatMeContext);
+  const [openPopup, setOpenPopup] = useState(false);
   const machine = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLElement>(null);
 
@@ -134,16 +134,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
     if (running) setPlaying(false);
   }, []);
 
-  const switchTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    audio.clunk();
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('theme', next);
-    setTheme(next);
-  };
-
   useEffect(() => {
-    if (document.documentElement.dataset.theme === 'light') setTheme('light');
     try {
       const saved = JSON.parse(localStorage.getItem('deck-played') || '[]');
       setPlayed(TAPES.map((t) => t.id).filter((id) => saved.includes(id)));
@@ -215,15 +206,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
   return (
     <div className={styles.page} data-rolling={rolling} data-swapped={swapped} style={{ ...room(previous), '--ink': tape.ink } as CSSProperties}>
       <div key={current} className={styles.flood} style={room(tape)} aria-hidden='true'>
-        <svg viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'>
-          {[0, 1, 2, 3].map((i) => (
-            <path
-              key={i}
-              d={`M-40 ${640 + i * 46}H${560 + i * 30}C${900 + i * 20} ${640 + i * 46} ${820 + i * 46} ${120 + i * 46} ${1120 + i * 20} ${120 + i * 46}H1480`}
-              style={{ stroke: [tape.shell, '#fff', tape.stripe, 'var(--edge)'][i], '--o': [0.5, 0.28, 0.42, 0.16][i] } as CSSProperties}
-            />
-          ))}
-        </svg>
+        <Stripes tape={tape} />
       </div>
 
       <header className={styles.top}>
@@ -232,7 +215,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
           <a href={links.linkedIn} target='_blank' rel='noreferrer'>LinkedIn</a>
           <a href={links.github} target='_blank' rel='noreferrer'>GitHub</a>
           <a href={`mailto:${links.email}`}>Email</a>
-          <button onClick={switchTheme}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+          <button onClick={() => { audio.clunk(); switchTheme(); }}>{themeLabel}</button>
         </nav>
       </header>
 

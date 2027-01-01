@@ -1,13 +1,11 @@
-import { useEffect } from 'react';
 import type { GetServerSideProps } from 'next';
-import axios from 'axios';
 import Analytics from '@/components/Analytics';
 import Seo, { SITE_URL } from '@/components/Seo';
 import TapeDeck from '@/components/deck/TapeDeck';
 import { deckFonts } from '@/components/deck/fonts';
 import { CHANNELS } from '@/components/deck/tapes';
 import type { Links, Project, YearGroup } from '@/components/deck/Panels';
-import apiAppendData from 'utils/apiAppendData';
+import useVisitPing from 'utils/useVisitPing';
 import { getExperience } from 'utils/experience';
 import achievementJson from 'utils/achievement.json';
 import projectJson from 'utils/projects.json';
@@ -61,20 +59,7 @@ const buildSchema = ({ years, projects, links }: Props, description: string) => 
 export default function HomePage(props: Props) {
   const description = `Akhil Nayak is an AI full-stack engineer in Mumbai with ${props.experience}+ years of experience building with React, Node.js, MongoDB, SQL and Python. See ${props.projects.length} projects.`;
 
-  // Same visit notification the site has always sent.
-  useEffect(() => {
-    apiAppendData()
-      .then((data: { browser: string; ipAndLocationData?: unknown }) =>
-        axios.get('/api-called', {
-          headers: {
-            fullInfoFromApi: JSON.stringify(data),
-            location: JSON.stringify(data.ipAndLocationData),
-            browser: data.browser,
-          },
-        })
-      )
-      .catch(() => null);
-  }, []);
+  useVisitPing();
 
   return (
     <div className={deckFonts}>
@@ -122,20 +107,12 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ res }) => 
     image: (p.heroImage.formats as { small?: { url: string } })?.small?.url || p.heroImage.url,
   }));
 
-  const h = defaultData.headerFooterData;
   return {
     props: {
       experience: getExperience().years,
       years,
       projects,
-      links: {
-        email: h.myEmail,
-        linkedIn: h.linkedInUrl,
-        github: h.githubUrl,
-        stackOverflow: h.stackoverflowUrl,
-        twitter: h.twitterUrl,
-        instagram: h.instagramUrl,
-      },
+      links: defaultData.links,
     },
   };
 };
