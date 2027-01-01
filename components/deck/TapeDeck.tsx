@@ -115,12 +115,14 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
   const record = () => {
     audio.clunk();
     track('message_open');
+    audio.stop(); // the recorder gets the room to itself
+    setPlaying(false);
     setOpenPopup(true);
   };
 
   const toggleChannel = (i: number) => {
     const next = mix.map((on, n) => (n === i ? !on : on));
-    audio.clunk();
+    audio.click();
     audio.setMix(next);
     setMix(next);
     if (!playing) {
@@ -314,7 +316,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
         </section>
       </main>
 
-      {openPopup && <MessageForm email={links.email} tape={tape} onClose={() => setOpenPopup(false)} onRecording={() => { audio.stop(); setPlaying(false); }} />}
+      {openPopup && <MessageForm email={links.email} tape={tape} onClose={() => setOpenPopup(false)} />}
     </div>
   );
 }
