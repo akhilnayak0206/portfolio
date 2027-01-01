@@ -28,6 +28,6 @@ export const TAPES: Tape[] = [
 export const CHANNELS = [
   { name: 'Front end', plays: 'melody', key: 'd', color: '#ff7a59', skills: ['React', 'Next.js', 'Redux', 'React Native', 'Angular', 'JavaScript'] },
   { name: 'Back end', plays: 'bass', key: 'f', color: '#fcc42c', skills: ['Node.js', 'Python', 'Express', 'GraphQL', 'Socket.IO', 'AWS', 'Docker'] },
-  { name: 'Data', plays: 'drums', key: 'j', color: '#5b93ff', skills: ['SQL', 'MongoDB', 'Mongoose', 'Sequelize', 'Firebase'] },
-  { name: 'AI', plays: 'chords', key: 'k', color: '#ff8fb0', skills: ['Python', 'AI features'] },
+  { name: 'Data', plays: 'drums', key: 'j', color: '#5b93ff', skills: ['PostgreSQL', 'MySQL', 'pgvector', 'MongoDB', 'Mongoose', 'Sequelize', 'Firebase'] },
+  { name: 'AI', plays: 'chords', key: 'k', color: '#ff8fb0', skills: ['LangGraph', 'LangChain', 'RAG', 'OpenAI API', 'LlamaIndex', 'Qdrant'] },
 ];

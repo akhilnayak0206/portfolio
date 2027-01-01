@@ -9,8 +9,8 @@ export default function ProjectsPage({ shows }: { shows: Show[] }) {
     <Room
       tape='projects'
       path='/projects'
-      title='Projects by Akhil Nayak | React, Node.js and MERN apps'
-      description='Web and mobile projects built by Akhil Nayak with React, Next.js, React Native, Node.js, MongoDB and GraphQL, with code and screenshots.'
+      title='Projects by Akhil Nayak | AI, React, Node.js and Python apps'
+      description='AI, web and mobile projects built by Akhil Nayak with React, Next.js, Node.js, Python, FastAPI and MongoDB, with code and screenshots.'
     >
       {() => (
         <>
