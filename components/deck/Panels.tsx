@@ -17,7 +17,9 @@ export type Links = { email: string; linkedIn: string; github: string; stackOver
 
 type Go = (id: TapeId) => void;
 
-export function HelloPanel({ experience, projects, wins, go }: { experience: number; projects: number; wins: number; go: Go }) {
+const list = (words: string[], type: 'conjunction' | 'disjunction') => new Intl.ListFormat('en-GB', { type }).format(words);
+
+export function HelloPanel({ experience, projects, go }: { experience: number; projects: number; go: Go }) {
   return (
     <>
       <h2>Hi, I&apos;m Akhil Nayak.</h2>
@@ -29,7 +31,6 @@ export function HelloPanel({ experience, projects, wins, go }: { experience: num
       <dl className={styles.figures}>
         <div><dt>years on the job</dt><dd>{experience}+</dd></div>
         <div><dt>projects built</dt><dd>{projects}</dd></div>
-        <div><dt>awards and promotions</dt><dd>{wins}</dd></div>
       </dl>
       <p>
         I started teaching myself to code in 2018 with freeCodeCamp and HackerRank, and
@@ -100,6 +101,7 @@ export function CareerPanel({ experience, years }: { experience: number; years: 
 
 export function StackPanel({ mix, toggle, go }: { mix: boolean[]; toggle: (i: number) => void; go: Go }) {
   const on = mix.filter(Boolean).length;
+  const off = CHANNELS.filter((_, i) => !mix[i]);
   return (
     <>
       <h2>Full stack, full band</h2>
@@ -121,7 +123,7 @@ export function StackPanel({ mix, toggle, go }: { mix: boolean[]; toggle: (i: nu
         ))}
       </div>
       <p aria-live='polite'>
-        {on === 4 ? 'All four layers are on. That is the job I do.' : on === 0 ? 'Silence. This is why you hire the whole band.' : `${on} of 4 layers on. Something is missing.`}
+        {on === 4 ? 'All four layers are on. That is the job I do.' : on === 0 ? 'Silence. This is why you hire the whole band.' : `${list(off.map((c) => c.name), 'conjunction')} off, so you won't hear the ${list(off.map((c) => c.plays), 'disjunction')}.`}
       </p>
       <button className={styles.textButton} onClick={() => go('jam')}>Think you can play it yourself?</button>
       <p className={styles.more}><Link href='/skills'>Read about every tool I use</Link></p>

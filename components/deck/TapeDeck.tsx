@@ -190,7 +190,7 @@ export default function TapeDeck({ experience, years, projects, links }: Props) 
   };
 
   const panels: [TapeId, React.ReactNode][] = [
-    ['hello', <HelloPanel key='p' experience={experience} projects={projects.length} wins={years.reduce((n, y) => n + y.wins.filter((w) => !/^Joined /.test(w.title)).length, 0)} go={load} />],
+    ['hello', <HelloPanel key='p' experience={experience} projects={projects.length} go={load} />],
     ['career', <CareerPanel key='p' experience={experience} years={years} />],
     ['stack', <StackPanel key='p' mix={mix} toggle={toggleChannel} go={load} />],
     ['projects', <ProjectsPanel key='p' projects={projects} />],
