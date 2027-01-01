@@ -127,11 +127,25 @@
     "logo": "https://res.cloudinary.com/dx0wpoeyu/image/upload/v1650114320/Screenshot_2022_04_16_at_6_35_10_PM_04383d6562.png"
   },
   {
-    "name": "SQL",
+    "name": "PostgreSQL",
     "shelf": "Data",
-    "about": "The standard language for storing, querying and managing data in relational databases.",
-    "url": "https://en.wikipedia.org/wiki/SQL",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/87/Sql_data_base_with_logo.png"
+    "about": "An open-source relational database known for being reliable and easy to extend.",
+    "url": "https://www.postgresql.org/",
+    "logo": "/logos/postgresql.svg"
+  },
+  {
+    "name": "MySQL",
+    "shelf": "Data",
+    "about": "One of the most widely used relational databases on the web.",
+    "url": "https://www.mysql.com/",
+    "logo": "/logos/mysql.svg"
+  },
+  {
+    "name": "pgvector",
+    "shelf": "Data",
+    "about": "Turns PostgreSQL into a vector database, so AI features can search by meaning.",
+    "url": "https://github.com/pgvector/pgvector",
+    "logo": "/logos/postgresql.svg"
   },
   {
     "name": "MongoDB",
@@ -162,6 +176,48 @@
     "logo": "https://res.cloudinary.com/dx0wpoeyu/image/upload/v1650114159/lockup_36928acaf9.svg"
   },
   {
+    "name": "LangGraph",
+    "shelf": "AI",
+    "about": "Builds AI agents as a series of steps that can pause, branch and remember.",
+    "url": "https://www.langchain.com/langgraph",
+    "logo": "/logos/langgraph.svg"
+  },
+  {
+    "name": "LangChain",
+    "shelf": "AI",
+    "about": "Connects language models to prompts, tools and data.",
+    "url": "https://www.langchain.com/",
+    "logo": "/logos/langchain.svg"
+  },
+  {
+    "name": "LlamaIndex",
+    "shelf": "AI",
+    "about": "Loads and splits documents so a language model can answer from them, known as RAG.",
+    "url": "https://www.llamaindex.ai/",
+    "logo": "/logos/llamaindex.svg"
+  },
+  {
+    "name": "OpenAI API",
+    "shelf": "AI",
+    "about": "Adds language models to an app for chat, scoring and written feedback.",
+    "url": "https://platform.openai.com/docs/",
+    "logo": "/logos/openai.svg"
+  },
+  {
+    "name": "Qdrant",
+    "shelf": "AI",
+    "about": "A vector database that finds the most relevant text for a question.",
+    "url": "https://qdrant.tech/",
+    "logo": "/logos/qdrant.svg"
+  },
+  {
+    "name": "Hugging Face",
+    "shelf": "AI",
+    "about": "A home for open AI models, with Python tools for running them and building agents.",
+    "url": "https://huggingface.co/",
+    "logo": "/logos/huggingface.svg"
+  },
+  {
     "name": "AWS",
     "shelf": "Cloud and testing",
     "about": "Amazon’s cloud platform for hosting, storage and computing.",
@@ -174,6 +230,20 @@
     "about": "Packages an app with everything it needs, so it runs the same everywhere.",
     "url": "https://www.docker.com/",
     "logo": "https://res.cloudinary.com/dx0wpoeyu/image/upload/v1696163526/tjlgrhu29hxougpkc4i9.png"
+  },
+  {
+    "name": "Azure DevOps",
+    "shelf": "Cloud and testing",
+    "about": "Microsoft’s tools for planning work, hosting code and running builds and releases.",
+    "url": "https://azure.microsoft.com/products/devops",
+    "logo": "/logos/azure-devops.svg"
+  },
+  {
+    "name": "Playwright",
+    "shelf": "Cloud and testing",
+    "about": "End-to-end testing that drives a real Chrome, Firefox or Safari engine.",
+    "url": "https://playwright.dev/",
+    "logo": "/logos/playwright.svg"
   },
   {
     "name": "Nightwatch.js",

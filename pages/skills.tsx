@@ -11,8 +11,8 @@ export default function SkillsPage() {
     <Room
       tape='stack'
       path='/skills'
-      title="Akhil Nayak's Skills | React, Node.js, Python, SQL and AWS"
-      description='The tools Akhil Nayak works with: JavaScript, React, Next.js, Node.js, Express, Python, MongoDB, SQL, GraphQL, AWS, Docker and more.'
+      title="Akhil Nayak's Skills | React, Node.js, Python, SQL and AI"
+      description='The tools Akhil Nayak works with: JavaScript, React, Next.js, Node.js, Express, Python, PostgreSQL, MySQL, MongoDB, LangGraph, RAG, AWS, Docker and more.'
     >
       {() => (
         <>

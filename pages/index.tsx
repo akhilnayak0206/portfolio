@@ -49,7 +49,7 @@ const buildSchema = ({ years, projects, links }: Props, description: string) => 
         itemListElement: projects.map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          item: { '@type': 'CreativeWork', name: p.title, description: p.description, image: p.image, url: p.websiteUrl || p.codeUrl, creator: person },
+          item: { '@type': 'CreativeWork', name: p.title, description: p.description, image: new URL(p.image, SITE_URL).href, url: p.websiteUrl || p.codeUrl, creator: person },
         })),
       },
     ],
